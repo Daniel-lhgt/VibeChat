@@ -1,6 +1,7 @@
 import { db } from "../lib/db.js";
 import { subscribeToMessages } from "../lib/realtime.js";
 import { escapeHtml } from "../components/Post/PostCard.js";
+import { icon } from "../components/UI/Icon.js";
 import { timeAgo } from "../lib/formatters.js";
 import { toast } from "../lib/toast.js";
 
@@ -14,7 +15,7 @@ export async function render(root, params) {
 
   root.innerHTML = `
   <header class="top-header glass">
-    <a href="#/chats" class="muted text-lg no-underline">←</a>
+    <a href="#/chats" class="grid h-9 w-9 place-items-center rounded-full no-underline" aria-label="Back" style="border:1px solid var(--edge);color:var(--text)">${icon("chevron-left", { size: 18 })}</a>
     <img src="${other.avatar_url || "https://i.pravatar.cc/80"}" alt="" class="h-9 w-9 rounded-full object-cover" style="border:1px solid var(--edge)" />
     <div class="min-w-0">
       <strong class="block text-sm truncate">${escapeHtml(other.display_name || other.username || "Chat")}</strong>
@@ -28,7 +29,7 @@ export async function render(root, params) {
   <form id="sendForm" class="fixed bottom-0 left-0 right-0 z-40 px-4 pb-5 pt-3" style="background:transparent">
     <div class="max-w-[640px] mx-auto flex gap-2">
       <input class="input" id="messageInput" placeholder="Message…" autocomplete="off" />
-      <button class="btn-primary" type="submit">↗</button>
+      <button class="btn-primary !px-4" type="submit" aria-label="Send">${icon("send", { size: 18 })}</button>
     </div>
   </form>`;
 

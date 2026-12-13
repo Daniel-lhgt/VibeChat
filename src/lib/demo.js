@@ -250,6 +250,12 @@ export const demoBackend = {
 
   async updateProfile(patch) {
     load();
+    if (patch.username !== undefined) {
+      const uname = String(patch.username).toLowerCase();
+      if (!/^[a-z0-9_]{3,20}$/.test(uname)) throw new Error("Username must be 3\u201320 characters: lowercase letters, numbers, underscores.");
+      if (db.users.some((u) => u.id !== me().id && String(u.username || "").toLowerCase() === uname)) throw new Error("That username is taken. Try another.");
+      patch.username = uname;
+    }
     Object.assign(me(), patch);
     persist();
     return { user: publicUser(me()) };

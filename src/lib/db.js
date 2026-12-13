@@ -74,7 +74,10 @@ const supabaseBackend = {
   async updateProfile(patch) {
     const uid = await currentUserId();
     const { data, error } = await supa().from("profiles").update(patch).eq("id", uid).select().single();
-    if (error) throw error;
+    if (error) {
+      if (error.code === "23505") throw new Error("That username is taken. Try another.");
+      throw error;
+    }
     return { user: data };
   },
 

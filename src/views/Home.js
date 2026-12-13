@@ -4,6 +4,7 @@ import { TopBar, afterTopBar } from "../components/Layout/TopBar.js";
 import { BottomNav } from "../components/Layout/BottomNav.js";
 import { PostCard } from "../components/Post/PostCard.js";
 import { StoryRing } from "../components/Story/StoryRing.js";
+import { icon } from "../components/UI/Icon.js";
 import { FeedSkeleton } from "../components/UI/Skeleton.js";
 import { EmptyState, ErrorState } from "../components/UI/EmptyState.js";
 import { userSnapshot } from "../state/user.js";
@@ -15,11 +16,11 @@ export async function render(root) {
   root.innerHTML = `
   ${TopBar()}
   <main class="view">
-    <section class="mb-5">
-      <h1 class="font-display text-2xl mb-0.5">Good ${greeting()}, ${escapeName()}</h1>
+    <section class="mb-4">
+      <h1 class="font-display text-xl mb-0.5">Good ${greeting()}, ${escapeName()}</h1>
       <p class="muted text-sm">Your circle, your hours, your feed.</p>
     </section>
-    <section class="flex gap-3.5 overflow-x-auto pb-3 mb-2 -mx-1 px-1" id="storyRow"></section>
+    <section class="flex gap-3.5 overflow-x-auto pb-3 mb-1 -mx-1 px-1" id="storyRow"></section>
     <div id="feedArea">${FeedSkeleton()}</div>
   </main>
   ${BottomNav(nav)}`;
@@ -41,7 +42,13 @@ export async function render(root) {
       });
       return;
     }
-    area.innerHTML = `<h2 class="section-title font-display text-sm font-bold tracking-widest muted mb-3">YOUR FEED ✦</h2>` + s.posts.map((p) => PostCard(p)).join("");
+    area.innerHTML = `
+      <div class="flex items-center gap-3 mb-3">
+        <h2 class="font-display text-sm font-bold tracking-widest muted whitespace-nowrap">YOUR FEED</h2>
+        <span class="mood-chip whitespace-nowrap" style="color:var(--accent);border-color:var(--accent)">Fresh ✦</span>
+        <span class="h-px flex-1" style="background:var(--edge)"></span>
+      </div>
+      <div class="feed-masonry">${s.posts.map((p) => PostCard(p)).join("")}</div>`;
   });
 }
 
@@ -66,7 +73,7 @@ async function renderStories() {
     const addBtn = `
       <label class="flex flex-col items-center gap-1.5 shrink-0 cursor-pointer" id="addStoryLabel">
         <span class="story-ring seen" style="width:56px;height:56px;display:block">
-          <span class="grid h-full w-full place-items-center rounded-full text-xl" style="border:2px solid var(--card);background:var(--card-2);color:var(--accent)">＋</span>
+          <span class="grid h-full w-full place-items-center rounded-full" style="border:2px solid var(--card);background:var(--card-2);color:var(--accent)">${icon("plus", { size: 20 })}</span>
         </span>
         <span class="text-[11px] muted">Add vibe</span>
         <input type="file" id="storyFile" accept="image/*" class="hidden" />

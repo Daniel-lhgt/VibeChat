@@ -2,7 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Theme variables ─────────────────────────────────────────── */
 :root, [data-theme="light"] {
   --bg: #f6f5fb;
   --card: #ffffff;
@@ -42,6 +41,45 @@
   --glass-edge: rgba(255, 255, 255, 0.1);
   --shadow: 0 14px 40px -14px rgba(0, 0, 0, 0.9);
 }
+[data-theme="cyberpunk"] {
+  --bg: #08020f;
+  --card: #130633;
+  --card-2: #1a0a44;
+  --edge: #2c1263;
+  --text: #f2ecff;
+  --muted: #a08fd6;
+  --accent: #22e4ff;
+  --accent-2: #ff2bd6;
+  --glass: rgba(19, 6, 51, 0.55);
+  --glass-edge: rgba(34, 228, 255, 0.25);
+  --shadow: 0 14px 44px -14px rgba(34, 228, 255, 0.28);
+}
+[data-theme="sunset"] {
+  --bg: #160c08;
+  --card: #22130c;
+  --card-2: #2a1810;
+  --edge: #3c2417;
+  --text: #fdf1e7;
+  --muted: #c7a08c;
+  --accent: #ff6b35;
+  --accent-2: #f7b267;
+  --glass: rgba(34, 19, 12, 0.55);
+  --glass-edge: rgba(255, 107, 53, 0.22);
+  --shadow: 0 14px 40px -14px rgba(0, 0, 0, 0.7);
+}
+[data-theme="ocean"] {
+  --bg: #04121c;
+  --card: #0a1f2e;
+  --card-2: #0e2939;
+  --edge: #183c52;
+  --text: #e8f6fd;
+  --muted: #8fb4c7;
+  --accent: #22d3ee;
+  --accent-2: #5eead4;
+  --glass: rgba(10, 31, 46, 0.55);
+  --glass-edge: rgba(34, 211, 238, 0.22);
+  --shadow: 0 14px 40px -14px rgba(0, 0, 0, 0.65);
+}
 
 body {
   background: var(--bg);
@@ -51,7 +89,12 @@ body {
 }
 h1, h2, h3, .font-display { font-family: "Space Grotesk", sans-serif; }
 
-/* ─── The Liquid Glass Rule: glass ONLY on nav, header, modals, floating buttons ── */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--edge); border-radius: 9999px; border: 2px solid var(--bg); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
 .glass {
   background: var(--glass);
   -webkit-backdrop-filter: blur(18px) saturate(1.6);
@@ -73,7 +116,7 @@ h1, h2, h3, .font-display { font-family: "Space Grotesk", sans-serif; }
   @apply rounded-full px-5 py-2.5 text-sm font-bold text-white;
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   box-shadow: 0 8px 24px -8px rgba(139, 92, 246, 0.55);
-  transition: transform .15s ease, opacity .2s ease;
+  transition: transform .15s ease, opacity .2s ease, filter .2s ease;
 }
 .btn-primary:active { transform: scale(0.96); }
 .btn-primary:disabled { opacity: 0.5; }
@@ -89,18 +132,46 @@ h1, h2, h3, .font-display { font-family: "Space Grotesk", sans-serif; }
 
 .muted { color: var(--muted); }
 
-/* ─── Post card: solid, never glass (performance + readability) ── */
-.post-card { @apply rounded-2xl overflow-hidden; background: var(--card); border: 1px solid var(--edge); }
-.post-media { position: relative; background: var(--card-2); }
-.post-actions-overlay {
-  position: absolute; left: 12px; right: 12px; bottom: 12px;
-  display: flex; gap: 8px; flex-wrap: wrap;
+.post-card {
+  @apply rounded-3xl overflow-hidden;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  transition: transform .18s ease;
 }
+.post-card:active { transform: scale(0.995); }
+.post-media { position: relative; background: var(--card-2); }
+
+.avatar-ring { padding: 2px; border-radius: 9999px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.avatar-ring img { display: block; width: 100%; height: 100%; border-radius: 9999px; object-fit: cover; border: 2px solid var(--card); }
+
+.action-pill { display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: 9999px; }
+.action-btn {
+  @apply flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold no-underline;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background .15s ease, transform .12s ease, color .15s ease;
+}
+.action-btn:hover { background: var(--card-2); }
+.action-btn:active { transform: scale(0.9); }
+.action-btn.liked { color: #ff4d79; }
+.action-divider { width: 1px; height: 16px; background: var(--edge); }
+.post-pill-overlay { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); }
+.post-pill-overlay .action-pill { @apply glass; box-shadow: 0 10px 26px -10px rgba(0,0,0,.55); }
+
+.feed-masonry { display: block; }
+@media (min-width: 700px) {
+  .feed-masonry { columns: 2; column-gap: 16px; }
+  .feed-masonry > * { break-inside: avoid; }
+}
+
+.theme-swatch { display: block; height: 36px; border-radius: 10px; margin-bottom: 8px; border: 1px solid var(--edge); }
+.theme-option { cursor: pointer; transition: border-color .2s ease; }
 
 .mood-chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; background: var(--card-2); border: 1px solid var(--edge); }
 .mood-chip.selected { border-color: var(--accent); color: var(--accent); }
 
-/* ─── Skeletons (Optimistic UI pillar) ────────────────────────── */
 .skeleton {
   border-radius: 12px;
   background: linear-gradient(90deg, var(--card-2) 25%, var(--edge) 50%, var(--card-2) 75%);
@@ -109,18 +180,15 @@ h1, h2, h3, .font-display { font-family: "Space Grotesk", sans-serif; }
 }
 @keyframes shimmer { to { background-position: -200% 0; } }
 
-/* ─── Story ring ──────────────────────────────────────────────── */
 .story-ring { padding: 2.5px; border-radius: 9999px; background: linear-gradient(135deg, #8b5cf6, #f472b6, #f59e0b); }
 .story-ring.seen { background: var(--edge); }
 
-/* ─── Offline banner (error/empty states pillar) ──────────────── */
 .offline-banner {
   position: fixed; top: 0; left: 0; right: 0; z-index: 90;
   padding: 8px; text-align: center; font-size: 13px; font-weight: 600;
   background: #b45309; color: #fff;
 }
 
-/* ─── Toasts ──────────────────────────────────────────────────── */
 #toast-root { position: fixed; bottom: 96px; left: 50%; transform: translateX(-50%); z-index: 120; display: flex; flex-direction: column; gap: 8px; align-items: center; }
 .toast {
   @apply px-4 py-2.5 rounded-full text-sm font-semibold;
@@ -131,12 +199,11 @@ h1, h2, h3, .font-display { font-family: "Space Grotesk", sans-serif; }
 .toast.error { border-color: #ef4444; color: #ef4444; }
 @keyframes toast-in { from { opacity: 0; transform: translateY(10px); } }
 
-/* ─── Glass bottom nav (5-tab) ────────────────────────────────── */
 .bottom-nav {
   position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
   z-index: 80; display: flex; gap: 2px; padding: 6px; border-radius: 9999px;
 }
-.bottom-nav a { @apply flex flex-col items-center px-4 py-1.5 rounded-full text-[11px] font-semibold; color: var(--muted); }
+.bottom-nav a { @apply flex flex-col items-center px-4 py-1.5 rounded-full text-[11px] font-semibold no-underline; color: var(--muted); }
 .bottom-nav a.active { color: var(--accent); background: var(--card-2); }
 
 .top-header {
@@ -156,3 +223,11 @@ h1, h2, h3, .font-display { font-family: "Space Grotesk", sans-serif; }
 .chat-bubble { @apply max-w-[78%] rounded-2xl px-4 py-2.5 text-sm; }
 .chat-bubble.mine { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; margin-left: auto; }
 .chat-bubble.theirs { background: var(--card); border: 1px solid var(--edge); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

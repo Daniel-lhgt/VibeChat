@@ -15,10 +15,11 @@
     (function () {
       var pick = "dark";
       try { pick = JSON.parse(localStorage.getItem("theme:pick")) || "dark"; } catch (e) {}
-      if (pick !== "light" && pick !== "dark" && pick !== "auto") pick = "dark";
+      var valid = ["light", "dark", "night", "cyberpunk", "sunset", "ocean", "auto"];
+      if (valid.indexOf(pick) === -1) pick = "dark";
       var hour = new Date().getHours();
-      var night = pick === "auto" && (hour >= 20 || hour < 5);
-      document.documentElement.dataset.theme = pick === "auto" ? (night ? "night" : "dark") : pick;
+      var theme = pick === "auto" ? ((hour >= 20 || hour < 5) ? "night" : "dark") : pick;
+      document.documentElement.dataset.theme = theme;
     })();
   </script>
 </head>

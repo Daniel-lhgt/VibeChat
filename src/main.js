@@ -8,7 +8,9 @@ import { loadChats } from "./state/chats.js";
 import { subscribeToNotifications } from "./lib/realtime.js";
 import { db } from "./lib/db.js";
 import { toast } from "./lib/toast.js";
+import { compact } from "./lib/formatters.js";
 import { closeModal, openModal } from "./components/UI/Modal.js";
+import { icon } from "./components/UI/Icon.js";
 import { openStoryPlayer } from "./components/Story/StoryPlayer.js";
 import { isQuietHours } from "./lib/formatters.js";
 import { $feed, toggleLike as feedToggleLike } from "./state/feed.js";
@@ -73,6 +75,14 @@ document.addEventListener("click", async (e) => {
     return;
   }
 
+  const theme = e.target.closest('[data-action="theme-picker"]');
+  if (theme) {
+    e.preventDefault();
+    const { openThemePicker } = await import("./components/UI/ThemePicker.js");
+    openThemePicker();
+    return;
+  }
+
   const story = e.target.closest('[data-action="open-story"]');
   if (story) {
     e.preventDefault();
@@ -88,11 +98,7 @@ function syncLikeButtons(card, postId) {
   if (!post) return;
   card.querySelectorAll('[data-action="like"]').forEach((btn) => {
     btn.classList.toggle("liked", post.liked);
-    const label = btn.querySelector("b");
-    if (label) label.textContent = String(post.likes);
-    btn.childNodes.forEach((node) => {
-      if (node.nodeType === Node.TEXT_NODE) node.textContent = node.textContent.replace(/🤍|❤️/, post.liked ? "❤️" : "🤍");
-    });
+    btn.innerHTML = `${icon("heart", { size: 17, filled: !!post.liked })}<span>${compact(post.likes)}</span>`;
   });
 }
 
@@ -101,10 +107,10 @@ function openPostMenu(postId, userId) {
   const isOwn = userId && userId === me.id;
   const card = openModal(
     '<div class="flex flex-col gap-2">' +
-    (postId ? '<button class="btn-ghost text-left" data-menu="share">↗ Share vibe</button>' : "") +
-    (!isOwn ? '<button class="btn-ghost text-left" data-menu="report" style="color:#ef4444">🚩 Report</button>' : "") +
-    (!isOwn && userId ? '<button class="btn-ghost text-left" data-menu="block" style="color:#ef4444">🚫 Block user</button>' : "") +
-    (isOwn && postId ? '<button class="btn-ghost text-left" data-menu="delete" style="color:#ef4444">🗑 Delete vibe</button>' : "") +
+    (postId ? `<button class="btn-ghost text-left inline-flex items-center gap-2" data-menu="share">${icon("share-2", { size: 16 })} Share vibe</button>` : "") +
+    (!isOwn ? `<button class="btn-ghost text-left inline-flex items-center gap-2" data-menu="report" style="color:#ef4444">${icon("flag", { size: 16 })} Report</button>` : "") +
+    (!isOwn && userId ? `<button class="btn-ghost text-left inline-flex items-center gap-2" data-menu="block" style="color:#ef4444">${icon("ban", { size: 16 })} Block user</button>` : "") +
+    (isOwn && postId ? `<button class="btn-ghost text-left inline-flex items-center gap-2" data-menu="delete" style="color:#ef4444">${icon("trash", { size: 16 })} Delete vibe</button>` : "") +
     '<button class="btn-ghost" data-menu="cancel">Cancel</button></div>'
   );
   card.addEventListener("click", async (e) => {
