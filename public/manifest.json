@@ -1,0 +1,12 @@
+{
+  "name": "VibeChat",
+  "short_name": "VibeChat",
+  "description": "Your people, your moments, your vibe.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0b12",
+  "theme_color": "#8b5cf6",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

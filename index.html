@@ -1,35 +1,32 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0b12"><meta name="description" content="VibeChat — your people, your moments, your vibe.">
-<title>VibeChat — Your people, your moments</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b12" />
+  <meta name="description" content="VibeChat — your people, your moments, your vibe." />
+  <title>VibeChat — Your people, your moments</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      var pick = "dark";
+      try { pick = JSON.parse(localStorage.getItem("theme:pick")) || "dark"; } catch (e) {}
+      if (pick !== "light" && pick !== "dark" && pick !== "auto") pick = "dark";
+      var hour = new Date().getHours();
+      var night = pick === "auto" && (hour >= 20 || hour < 5);
+      document.documentElement.dataset.theme = pick === "auto" ? (night ? "night" : "dark") : pick;
+    })();
+  </script>
 </head>
 <body>
-<div class="app">
-<header class="topbar">
-<div class="brand"><span class="brand-mark">✦</span>Vibe<em>Chat</em></div>
-<label class="search">⌕ <input id="searchInput" placeholder="Search people, posts, vibes..." autocomplete="off" aria-label="Search"></label>
-<div class="top-actions"><button class="icon-btn" id="themeToggle" aria-label="Switch theme">☼</button><button class="icon-btn" id="noticeButton" aria-label="Notifications">♧</button><img class="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces" alt="Your profile"></div>
-</header>
-<div class="layout">
-<aside class="rail left-rail">
-<section class="profile-mini panel"><div class="profile-row"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces" alt=""><div><strong>Alex Morgan</strong><small>@alexmorgan</small></div></div><div class="score"><span></span></div><div class="score-label"><span>✦ Vibe Score</span><b>720 / 1,000</b></div></section>
-<nav class="nav" aria-label="Main navigation"><button class="active" data-page="Home"><span>⌂</span>Home</button><button data-page="Chats"><span>◌</span>Chats <b class="count">3</b></button><button data-page="Communities"><span>♧</span>Communities</button><button data-page="Profile"><span>◎</span>Profile</button></nav>
-<section class="side-box panel"><h2 class="section-title">Your weekly vibe <span>✧</span></h2><p class="muted" style="font-size:10px">Messages sent <b style="float:right;color:var(--text)">248</b></p><p class="muted" style="font-size:10px">New connections <b style="float:right;color:var(--text)">12</b></p><p class="muted" style="font-size:10px">Streak record <b style="float:right;color:var(--text)">🔥 14 days</b></p></section>
-</aside>
-<main class="main" id="mainView" aria-live="polite"></main>
-<aside class="rail right-rail">
-<section class="right-box panel"><h2 class="section-title">Live right now <span style="color:var(--pink)">● LIVE</span></h2><div class="person"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=100&h=100&fit=crop&crop=faces" alt=""><div><strong>Amara's room</strong><small>12 vibing · Music</small></div></div><div class="person"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop&crop=faces" alt=""><div><strong>Late night talks</strong><small>8 vibing · Chat</small></div></div></section>
-<section class="right-box panel"><h2 class="section-title">People to vibe with <span style="color:var(--purple)">✧</span></h2><div class="person"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=faces" alt=""><div><strong>Zara Okafor</strong><small>Design · 3 mutuals</small></div><button>Follow</button></div><div class="person"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop&crop=faces" alt=""><div><strong>Kai Bennett</strong><small>Music · 5 mutuals</small></div><button>Follow</button></div></section>
-<section class="right-box panel"><h2 class="section-title">A little reminder ✧</h2><p class="muted" style="font-size:10px;line-height:1.7">Keep it kind, keep it real, keep it yours. Your people are your vibe.</p></section>
-</aside>
-</div>
-</div>
-<nav class="mobile-nav" aria-label="Mobile navigation"><button class="active" data-page="Home"><span>⌂</span>Home</button><button data-page="Chats"><span>◌</span>Chats</button><button data-page="Communities"><span>♧</span>Groups</button><button data-page="Profile"><span>◎</span>Profile</button></nav>
-<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true"></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js"></script>
-</body></html>
+  <div id="offline-banner" class="offline-banner" hidden>You are offline — reconnecting…</div>
+  <div id="app"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" role="status" aria-live="polite"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
