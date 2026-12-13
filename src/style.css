@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Theme variables ─────────────────────────────────────────── */
+:root, [data-theme="light"] {
+  --bg: #f6f5fb;
+  --card: #ffffff;
+  --card-2: #fbfaff;
+  --edge: #e7e4f2;
+  --text: #17131f;
+  --muted: #6d677e;
+  --accent: #7c3aed;
+  --accent-2: #f472b6;
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-edge: rgba(255, 255, 255, 0.75);
+  --shadow: 0 10px 30px -12px rgba(23, 19, 31, 0.18);
+}
+[data-theme="dark"] {
+  --bg: #0b0b12;
+  --card: #14141f;
+  --card-2: #191926;
+  --edge: #26263a;
+  --text: #f2f0fa;
+  --muted: #9b95b3;
+  --accent: #8b5cf6;
+  --accent-2: #f472b6;
+  --glass: rgba(20, 20, 31, 0.55);
+  --glass-edge: rgba(255, 255, 255, 0.14);
+  --shadow: 0 14px 40px -14px rgba(0, 0, 0, 0.65);
+}
+[data-theme="night"] {
+  --bg: #000000;
+  --card: #0a0a0f;
+  --card-2: #101016;
+  --edge: #1c1c24;
+  --text: #e8e6f0;
+  --muted: #7c7793;
+  --accent: #8b5cf6;
+  --accent-2: #f472b6;
+  --glass: rgba(10, 10, 15, 0.6);
+  --glass-edge: rgba(255, 255, 255, 0.1);
+  --shadow: 0 14px 40px -14px rgba(0, 0, 0, 0.9);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+h1, h2, h3, .font-display { font-family: "Space Grotesk", sans-serif; }
+
+/* ─── The Liquid Glass Rule: glass ONLY on nav, header, modals, floating buttons ── */
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  border: 1px solid var(--glass-edge);
+}
+.panel { background: var(--card); border: 1px solid var(--edge); box-shadow: var(--shadow); }
+
+.glass-fab {
+  @apply glass flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold;
+  color: var(--text);
+  box-shadow: 0 8px 24px -8px rgba(0,0,0,.45);
+  transition: transform .15s ease, background .2s ease;
+}
+.glass-fab:active { transform: scale(0.92); }
+.glass-fab.liked { color: #ff4d79; }
+
+.btn-primary {
+  @apply rounded-full px-5 py-2.5 text-sm font-bold text-white;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 8px 24px -8px rgba(139, 92, 246, 0.55);
+  transition: transform .15s ease, opacity .2s ease;
+}
+.btn-primary:active { transform: scale(0.96); }
+.btn-primary:disabled { opacity: 0.5; }
+.btn-ghost { @apply rounded-full px-4 py-2 text-sm font-semibold; border: 1px solid var(--edge); color: var(--text); }
+
+.input {
+  @apply w-full rounded-xl px-4 py-3 text-sm outline-none;
+  background: var(--card-2);
+  border: 1px solid var(--edge);
+  color: var(--text);
+}
+.input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(139,92,246,.18); }
+
+.muted { color: var(--muted); }
+
+/* ─── Post card: solid, never glass (performance + readability) ── */
+.post-card { @apply rounded-2xl overflow-hidden; background: var(--card); border: 1px solid var(--edge); }
+.post-media { position: relative; background: var(--card-2); }
+.post-actions-overlay {
+  position: absolute; left: 12px; right: 12px; bottom: 12px;
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+
+.mood-chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; background: var(--card-2); border: 1px solid var(--edge); }
+.mood-chip.selected { border-color: var(--accent); color: var(--accent); }
+
+/* ─── Skeletons (Optimistic UI pillar) ────────────────────────── */
+.skeleton {
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--card-2) 25%, var(--edge) 50%, var(--card-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s infinite;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* ─── Story ring ──────────────────────────────────────────────── */
+.story-ring { padding: 2.5px; border-radius: 9999px; background: linear-gradient(135deg, #8b5cf6, #f472b6, #f59e0b); }
+.story-ring.seen { background: var(--edge); }
+
+/* ─── Offline banner (error/empty states pillar) ──────────────── */
+.offline-banner {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 90;
+  padding: 8px; text-align: center; font-size: 13px; font-weight: 600;
+  background: #b45309; color: #fff;
+}
+
+/* ─── Toasts ──────────────────────────────────────────────────── */
+#toast-root { position: fixed; bottom: 96px; left: 50%; transform: translateX(-50%); z-index: 120; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.toast {
+  @apply px-4 py-2.5 rounded-full text-sm font-semibold;
+  background: var(--card); border: 1px solid var(--edge);
+  box-shadow: var(--shadow);
+  animation: toast-in .25s ease;
+}
+.toast.error { border-color: #ef4444; color: #ef4444; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* ─── Glass bottom nav (5-tab) ────────────────────────────────── */
+.bottom-nav {
+  position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+  z-index: 80; display: flex; gap: 2px; padding: 6px; border-radius: 9999px;
+}
+.bottom-nav a { @apply flex flex-col items-center px-4 py-1.5 rounded-full text-[11px] font-semibold; color: var(--muted); }
+.bottom-nav a.active { color: var(--accent); background: var(--card-2); }
+
+.top-header {
+  position: sticky; top: 0; z-index: 70;
+  padding: 12px 16px; display: flex; align-items: center; gap: 12px;
+}
+
+.story-progress { height: 3px; border-radius: 9999px; background: rgba(255,255,255,.35); overflow: hidden; flex: 1; }
+.story-progress > div { height: 100%; background: #fff; }
+
+.modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 16px; }
+.modal-card { @apply w-full max-w-md rounded-2xl p-6; background: var(--card); border: 1px solid var(--edge); box-shadow: var(--shadow); }
+
+.view { max-width: 640px; margin: 0 auto; padding: 16px 16px 120px; animation: view-in .25s ease; }
+@keyframes view-in { from { opacity: 0; transform: translateY(6px); } }
+
+.chat-bubble { @apply max-w-[78%] rounded-2xl px-4 py-2.5 text-sm; }
+.chat-bubble.mine { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; margin-left: auto; }
+.chat-bubble.theirs { background: var(--card); border: 1px solid var(--edge); }
