@@ -14,7 +14,7 @@ export async function render(root, params) {
   const other = meta?.other || { display_name: "Conversation", username: "", avatar_url: "" };
 
   root.innerHTML = `
-  <header class="top-header glass">
+  <header class="top-header">
     <a href="#/chats" class="grid h-9 w-9 place-items-center rounded-full no-underline" aria-label="Back" style="border:1px solid var(--edge);color:var(--text)">${icon("chevron-left", { size: 18 })}</a>
     <img src="${other.avatar_url || "https://i.pravatar.cc/80"}" alt="" class="h-9 w-9 rounded-full object-cover" style="border:1px solid var(--edge)" />
     <div class="min-w-0">

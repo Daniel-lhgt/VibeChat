@@ -9,7 +9,7 @@ const $applied = atom("dark");
 const THEME_IDS = THEMES.map((t) => t.id);
 const META_COLORS = {
   light: "#f6f5fb",
-  dark: "#0b0b12",
+  dark: "#121212",
   night: "#000000",
   cyberpunk: "#08020f",
   sunset: "#160c08",

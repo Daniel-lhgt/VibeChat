@@ -27,7 +27,7 @@ export const STORY_MAX_SECONDS = 90;
 
 export const THEMES = [
   { id: "light", label: "Daylight", swatch: ["#f6f5fb", "#7c3aed"] },
-  { id: "dark", label: "Midnight", swatch: ["#0b0b12", "#8b5cf6"] },
+  { id: "dark", label: "Midnight", swatch: ["#121212", "#2196f3"] },
   { id: "night", label: "Night Owl", swatch: ["#000000", "#f472b6"] },
   { id: "cyberpunk", label: "Cyberpunk", swatch: ["#08020f", "#22e4ff"] },
   { id: "sunset", label: "Sunset", swatch: ["#160c08", "#ff6b35"] },

@@ -6,7 +6,7 @@ export function TopBar() {
   const user = userSnapshot();
   const { unread } = $notifications.get();
   return `
-  <header class="top-header glass">
+  <header class="top-header">
     <a href="#/home" class="flex items-center gap-2 no-underline" style="color:var(--text)">
       <span class="grid h-8 w-8 place-items-center rounded-xl text-white" style="background:linear-gradient(135deg,var(--accent),var(--accent-2))">${icon("zap", { size: 16 })}</span>
       <strong class="font-display text-lg">Vibe<span style="color:var(--accent)">Chat</span></strong>
