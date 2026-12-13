@@ -46,7 +46,6 @@ const story=e.target.closest("[data-story]");if(story)toast("Stories will open w
 });
 document.addEventListener("submit",e=>{if(e.target.id==="sendMessage"){e.preventDefault();const input=$("#messageInput"),text=input.value.trim();if(!text)return;const id=state.activeChat||"noah";state.messages[id]=state.messages[id]||[];state.messages[id].push({mine:true,text});render();$("#messageInput").focus()}});
 document.addEventListener("input",e=>{if(e.target.id==="searchInput"){const q=e.target.value.toLowerCase();if(state.page!=="Home")navigate("Home");$$("[data-post]").forEach(p=>p.style.display=p.textContent.toLowerCase().includes(q)?"":"none")}if(e.target.id==="chatSearch"){$$(".chat-item").forEach(c=>c.style.display=c.textContent.toLowerCase().includes(e.target.value.toLowerCase())?"":"none")}});
-$("#themeToggle").addEventListener("click",()=>{state.theme=state.theme==="dark"?"light":"dark";setTheme();save()});
 $("#noticeButton").addEventListener("click",()=>toast("You are all caught up ✦"));
 $("#mainView").addEventListener("click",e=>{if(e.target.closest("#shareButton"))openModal("Share your vibe ✦","What is happening in your world?", "",publish)});
 render();
