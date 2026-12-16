@@ -273,15 +273,30 @@
         const isOwner = targetId === currentUser.id;
 
         // --- Data Layer ---
+        // Shares the same localStorage keys as the other pages
         const db = {
-            getUsers: () => JSON.parse(localStorage.getItem('vb_users') || '[]'),
-            saveUsers: (data) => localStorage.setItem('vb_users', JSON.stringify(data)),
+            getUsers: () => JSON.parse(localStorage.getItem('users') || '[]'),
+            saveUsers: (data) => localStorage.setItem('users', JSON.stringify(data)),
             getFollows: () => JSON.parse(localStorage.getItem('vb_follows') || '{}'),
             saveFollows: (data) => localStorage.setItem('vb_follows', JSON.stringify(data)),
-            getPosts: () => JSON.parse(localStorage.getItem('vb_posts') || '[]'),
-            getGroups: () => JSON.parse(localStorage.getItem('vb_groups') || '[]'),
-            saveGroups: (data) => localStorage.setItem('vb_groups', JSON.stringify(data))
+            getPosts: () => JSON.parse(localStorage.getItem('posts') || '[]'),
+            getGroups: () => JSON.parse(localStorage.getItem('groups') || '[]'),
+            saveGroups: (data) => localStorage.setItem('groups', JSON.stringify(data))
         };
+
+        function escapeHTML(str) {
+            if (typeof str !== 'string') return '';
+            return str.replace(/[&"'<>]/g, c => ({'&':'&amp;','"':'&quot;',"'":'&#39;','<':'&lt;','>':'&gt;'})[c]);
+        }
+
+        function timeAgo(time) {
+            if (!time) return 'Just now';
+            const diff = Math.floor((Date.now() - time) / 1000);
+            if (diff < 60) return 'Just now';
+            if (diff < 3600) return Math.floor(diff/60) + 'm ago';
+            if (diff < 86400) return Math.floor(diff/3600) + 'h ago';
+            return Math.floor(diff/86400) + 'd ago';
+        }
 
         // --- UI Logic ---
         function initPage() {
@@ -319,7 +334,7 @@
                     <button class="btn ${isFollowing ? 'btn-secondary' : 'btn-primary'}" onclick="toggleFollow('${targetId}')">
                         ${isFollowing ? 'Unfollow' : 'Follow'}
                     </button>
-                    <button class="btn btn-secondary" onclick="location.href='chat.html?id=${targetId}'">Message</button>
+                    <button class="btn btn-secondary" onclick="openChatWith('${targetId}')">Message</button>
                 `;
             }
 
@@ -350,7 +365,7 @@
                 `;
             } else {
                 document.getElementById('actionArea').innerHTML = `
-                    <button class="btn btn-primary" onclick="location.href='chat.html?id=${group.id}'">Join Chat</button>
+                    <button class="btn btn-primary" onclick="openGroupChat('${group.id}')">Join Chat</button>
                 `;
             }
             feather.replace();
@@ -365,6 +380,19 @@
             document.getElementById('countFollowers').textContent = followers.length;
             document.getElementById('countFollowing').textContent = following.length;
             document.getElementById('countFriends').textContent = friends.length;
+        }
+
+        function openChatWith(id) {
+            const user = db.getUsers().find(u => u.id === id);
+            const target = user || { id, name: 'Unknown User', image: '' };
+            localStorage.setItem('activeChatUser', JSON.stringify(target));
+            localStorage.removeItem('activeGroupId');
+            location.href = 'chatPage.html';
+        }
+
+        function openGroupChat(id) {
+            localStorage.setItem('activeGroupId', id);
+            location.href = 'chatPage.html';
         }
 
         function toggleFollow(id) {
@@ -383,8 +411,13 @@
 
         function renderPosts() {
             const posts = db.getPosts();
-            // Filter posts by the user we are viewing
-            const userPosts = posts.filter(p => p.authorId === targetId);
+            // Posts are stored by the dashboard with 'author' and 'text' fields
+            const isSelf = targetId === currentUser.id;
+            const userPosts = posts.filter(p =>
+                (p.authorId === targetId) ||
+                (isSelf && (p.author === 'You' || p.author === currentUser.name)) ||
+                (!isSelf && p.author === targetId)
+            );
             const container = document.getElementById('postsFeed');
 
             if (userPosts.length === 0) {
@@ -394,10 +427,10 @@
 
             container.innerHTML = userPosts.map(post => `
                 <div class="post-card">
-                    <div style="font-weight: bold; margin-bottom: 5px;">${post.authorName}</div>
-                    <p>${post.content}</p>
+                    <div style="font-weight: bold; margin-bottom: 5px;">${escapeHTML(post.authorName || post.author || 'User')}</div>
+                    <p>${escapeHTML(post.content || post.text || '')}</p>
                     ${post.image ? `<img src="${post.image}" style="width:100%; border-radius:10px; margin-top:10px">` : ''}
-                    <div style="font-size: 0.7em; color: gray; margin-top: 10px;">${post.timestamp || 'Just now'}</div>
+                    <div style="font-size: 0.7em; color: gray; margin-top: 10px;">${timeAgo(post.timestamp || post.time)}</div>
                 </div>
             `).join('');
         }
@@ -454,7 +487,7 @@
             if (confirm("Are you sure you want to delete this group forever?")) {
                 const groups = db.getGroups().filter(x => x.id !== id);
                 db.saveGroups(groups);
-                location.href = 'groups.html';
+                location.href = 'group.html';
             }
         }
 

@@ -223,11 +223,10 @@ signup.addEventListener("submit", e => {
   const firstName = document.getElementById("firstName").value.trim();
   const secondName = document.getElementById("secondName").value.trim();
   const email = document.getElementById("email").value.trim();
-  const phone = document.getElementById("phone").value.trim();
   const password = document.getElementById("password").value.trim();
   const confirmPassword = document.getElementById("confirmPassword").value.trim();
 
-  if(!firstName || !secondName || !email || !phone || !password || !confirmPassword){
+  if(!firstName || !secondName || !email || !password || !confirmPassword){
     message.textContent = "Fill out all fields";
     message.style.color = "red";
     return;
@@ -249,6 +248,7 @@ signup.addEventListener("submit", e => {
   const username = `${firstName} ${secondName}`.trim();
   localStorage.setItem("username", username);
   localStorage.setItem("email", email);
+  localStorage.setItem("password", password);
 
   message.textContent = "Signup successful 🎉";
   message.style.color = "green";

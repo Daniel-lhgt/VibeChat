@@ -183,6 +183,9 @@ body, .login-wrapper, input{
   </form>
 
   <div id="message" role="status" aria-live="polite"></div>
+  <div class="login-footer">
+    <p>Back to <a href="login.html">Login</a></p>
+  </div>
 
 </div>
 
@@ -192,10 +195,26 @@ feather.replace();
 if (localStorage.getItem("theme") === "dark") {
   document.body.classList.add("dark");
 }
-  const loginBtn =document.getElementById("loginBtn");
-  loginBtn.onclick = () => {
-    window.location.href = "login.html";
+
+const form = document.getElementById("loginForm");
+const btn = document.getElementById("loginBtn");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const email = document.getElementById("email").value.trim();
+
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    message.textContent = "Enter a valid email address";
+    message.style.color = "red";
+    return;
   }
+
+  btn.disabled = true;
+  btn.textContent = "Sending...";
+  message.textContent = `Reset link sent to ${email}`;
+  message.style.color = "green";
+});
 </script>
 </body>
 </html>
