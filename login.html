@@ -3,236 +3,102 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VibeChat | Login</title>
-
+<title>VibeChat | Log in</title>
+<script>document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark');</script>
+<link rel="stylesheet" href="assets/styles.css">
 <script src="https://cdn.jsdelivr.net/npm/feather-icons"></script>
-
-<style>
-/* ===== GLOBAL THEME (same as dashboard) ===== */
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-:root{
-  --main: #0d6efd;
-  --bg: #ffffff;
-  --text: #111827;
-  --texts: #0d6efd;
-}
-
-.dark{
-  --main: #60a5fa;
-  --bg: #0b1220;
-  --text: #e6eef8;
-  --texts: #cbd5e1;
-}
-
-body{
-  height: 100vh;
-  background: linear-gradient(135deg, var(--main), #6a5cff);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: sans-serif;
-  overflow: hidden;
-}
-
-/* ===== LOGIN CARD ===== */
-.login-wrapper{
-  background: var(--bg);
-  width: min(90%, 380px);
-  padding: 35px 30px;
-  border-radius: 20px;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
-  animation: slideUp 0.8s ease;
-}
-
-@keyframes slideUp{
-  from{ transform: translateY(40px); opacity: 0; }
-  to{ transform: translateY(0); opacity: 1; }
-}
-
-.login-title{
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-.login-title h2{
-  color: var(--texts);
-  font-size: 1.8em;
-  font-weight: 900;
-}
-
-.login-title p{
-  color: gray;
-  font-size: 0.95em;
-}
-
-/* ===== INPUTS ===== */
-.input-group{
-  position: relative;
-  margin-bottom: 20px;
-}
-
-.input-group input{
-  width: 100%;
-  padding: 14px 45px;
-  border-radius: 12px;
-  border: 2px solid var(--main);
-  background: transparent;
-  color: var(--text);
-  outline: none;
-  font-size: 1em;
-}
-
-.input-group label{
-  position: absolute;
-  top: 50%;
-  left: 45px;
-  transform: translateY(-50%);
-  color: gray;
-  pointer-events: none;
-  transition: 0.3s ease;
-  background: var(--bg);
-  padding: 0 6px;
-}
-
-.input-group input:focus + label,
-.input-group input:not(:placeholder-shown) + label{
-  top: -8px;
-  font-size: 0.75em;
-  color: var(--main);
-}
-
-.input-icon{
-  position: absolute;
-  top: 50%;
-  left: 14px;
-  transform: translateY(-50%);
-  color: var(--main);
-}
-
-/* ===== BUTTON ===== */
-.login-btn{
-  width: 100%;
-  margin-top: 10px;
-  padding: 14px;
-  border-radius: 14px;
-  border: none;
-  background: var(--main);
-  color: var(--text);
-  font-size: 1.1em;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.login-btn:hover{
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-}
-
-.login-btn:active{
-  transform: scale(0.96);
-}
-
-/* ===== FORGOT PASSWORD ===== */
-.login-footer{
-  text-align: center;
-  margin-top: 18px;
-  font-size: 0.9em;
-}
-
-.login-footer a{
-  color: var(--main);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.login-footer p{
-  color: gray;
-}
-
-.forgot{
-  display: block;
-  text-align: right;
-  margin: -8px 0 14px;
-  font-size: 0.85em;
-}
-
-.forgot a{
-  color: var(--main);
-  text-decoration: none;
-  font-weight: 600;
-}
-/* ===== DARK MODE SMOOTHNESS ===== */
-body, .login-wrapper, input{
-  transition: background 0.3s ease, color 0.3s ease;
-}
-</style>
+<script src="assets/app.js"></script>
 </head>
 
-<body>
+<body class="auth-body">
 
-<div class="login-wrapper">
-  <div class="login-title">
-    <h2>VibeChat</h2>
-    <p>Welcome back, let’s vibe ✨</p>
+<main class="auth-card" aria-labelledby="authTitle">
+  <div class="auth-brand">
+    <span class="brand-mark"><i data-feather="message-circle"></i></span>
+    <h1 id="authTitle">VibeChat</h1>
+  </div>
+  <p class="auth-sub">Welcome back. Log in to catch up on your vibes.</p>
+
+  <div id="formError" class="form-error" role="alert">
+    <i data-feather="alert-circle"></i><span></span>
   </div>
 
-  <form id="loginForm">
-    <div class="input-group">
-      <i data-feather="mail" class="input-icon"></i>
-      <input type="email" required placeholder=" ">
-      <label>Email</label>
+  <form id="loginForm" novalidate>
+    <div class="field">
+      <i data-feather="mail" class="field-icon"></i>
+      <input type="email" id="loginEmail" required placeholder=" " autocomplete="email">
+      <label for="loginEmail">Email</label>
     </div>
 
-    <div class="input-group">
-      <i data-feather="lock" class="input-icon"></i>
-      <input type="password" required placeholder=" ">
-      <label>Password</label>
+    <div class="field">
+      <i data-feather="lock" class="field-icon"></i>
+      <input type="password" id="loginPassword" required placeholder=" " autocomplete="current-password">
+      <label for="loginPassword">Password</label>
+      <button type="button" class="input-trailing" id="togglePassword" aria-label="Show password">
+        <i data-feather="eye"></i>
+      </button>
     </div>
 
-      <p class="forgot"><a href="reset.html">Forgot password?</a></p>
-    
-    <button class="login-btn" type="submit">Login</button>
+    <p class="form-hint" style="text-align:right;">
+      <a href="reset.html">Forgot password?</a>
+    </p>
+
+    <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Log in</button>
   </form>
 
-  <div class="login-footer">
-    <p>New here? <a href="signup.html">Create account</a></p>
-  </div>
-</div>
+  <p class="auth-switch">New here? <a href="signup.html">Create an account</a></p>
+</main>
 
 <script>
 feather.replace();
 
-/* Auto-sync theme with dashboard */
-if (localStorage.getItem("theme") === "dark") {
-  document.body.classList.add("dark");
+const form = document.getElementById('loginForm');
+const errorBox = document.getElementById('formError');
+const errorText = errorBox.querySelector('span');
+const loginBtn = document.getElementById('loginBtn');
+
+function showError(msg) {
+  errorText.textContent = msg;
+  errorBox.classList.add('show');
 }
 
-/* Mock login: accept the credentials and carry the user into the app */
-document.getElementById("loginForm").addEventListener("submit", e => {
+document.getElementById('togglePassword').addEventListener('click', () => {
+  const input = document.getElementById('loginPassword');
+  const showing = input.type === 'text';
+  input.type = showing ? 'password' : 'text';
+  document.getElementById('togglePassword').innerHTML =
+    '<i data-feather="' + (showing ? 'eye' : 'eye-off') + '"></i>';
+  feather.replace();
+});
+
+form.addEventListener('submit', (e) => {
   e.preventDefault();
-  const email = document.querySelector('#loginForm input[type=email]').value.trim();
-  const password = document.querySelector('#loginForm input[type=password]').value;
+  errorBox.classList.remove('show');
 
-  if (!email || !password) return;
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
 
-  const savedName = localStorage.getItem("username");
-  const savedEmail = localStorage.getItem("email");
-  const savedPassword = localStorage.getItem("password");
-
-  if (savedPassword && (savedEmail || savedName) && (email !== savedEmail || password !== savedPassword)) {
-    alert('Invalid credentials');
+  if (!email || !password) {
+    showError('Enter your email and password to continue.');
     return;
   }
 
-  localStorage.setItem("email", email);
-  if (!savedName) localStorage.setItem("username", email.split("@")[0]);
+  const savedEmail = localStorage.getItem('email');
+  const savedPassword = localStorage.getItem('password');
 
-  const btn = document.querySelector('.login-btn');
-  btn.innerText = 'Logging in...';
-  btn.disabled = true;
-  setTimeout(() => location.href = 'dashboard.html', 500);
+  if (savedPassword && savedEmail && (email !== savedEmail || password !== savedPassword)) {
+    showError('Those credentials don\u2019t match an account. Try again or sign up.');
+    return;
+  }
+
+  localStorage.setItem('email', email);
+  if (!localStorage.getItem('username')) {
+    localStorage.setItem('username', email.split('@')[0]);
+  }
+
+  loginBtn.disabled = true;
+  loginBtn.textContent = 'Logging in…';
+  setTimeout(() => { location.href = 'dashboard.html'; }, 450);
 });
 </script>
 

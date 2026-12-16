@@ -3,265 +3,113 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VibeChat | Sign Up</title>
-
+<title>VibeChat | Create account</title>
+<script>document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark');</script>
+<link rel="stylesheet" href="assets/styles.css">
 <script src="https://cdn.jsdelivr.net/npm/feather-icons"></script>
-
-<style>
-/* ===== THEME ===== */
-*{ margin:0; padding:0; box-sizing:border-box; }
-
-:root{
-  --main: #0d6efd;
-  --bg: #ffffff;
-  --text: #111827;
-  --texts: #0d6efd;
-}
-
-.dark{
-  --main: #60a5fa;
-  --bg: #0b1220;
-  --text: #e6eef8;
-  --texts: #cbd5e1;
-}
-
-body{
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background: linear-gradient(135deg, var(--main), #6a5cff);
-  font-family: sans-serif;
-}
-
-/* ===== CARD ===== */
-.container{
-  width:min(92%, 420px);
-  background: var(--bg);
-  padding:30px;
-  border-radius:22px;
-  box-shadow:0 25px 50px rgba(0,0,0,0.25);
-  animation: slideUp 0.8s ease;
-}
-
-@keyframes slideUp{
-  from{ transform:translateY(40px); opacity:0; }
-  to{ transform:translateY(0); opacity:1; }
-}
-
-h3{
-  text-align:center;
-  color:var(--texts);
-  font-size:1.9em;
-  font-weight:900;
-}
-
-.subtitle{
-  text-align:center;
-  color:gray;
-  margin-bottom:25px;
-}
-
-/* ===== INPUTS ===== */
-.input-row{
-  display:flex;
-  gap:10px;
-}
-
-.input-group{
-  position:relative;
-  margin-bottom:18px;
-  flex:1;
-}
-
-.input-group input{
-  width:100%;
-  padding:14px 45px;
-  border-radius:14px;
-  border:2px solid var(--main);
-  background:transparent;
-  color:var(--text);
-  outline:none;
-}
-
-.input-group label{
-  position:absolute;
-  top:50%;
-  left:45px;
-  transform:translateY(-50%);
-  background:var(--bg);
-  padding:0 6px;
-  color:gray;
-  pointer-events:none;
-  transition:0.3s ease;
-}
-
-.input-group input:focus + label,
-.input-group input:not(:placeholder-shown) + label{
-  top:-8px;
-  font-size:0.75em;
-  color:var(--main);
-}
-
-.icon{
-  position:absolute;
-  top:50%;
-  left:14px;
-  transform:translateY(-50%);
-  color:var(--main);
-}
-
-/* ===== BUTTONS ===== */
-button{
-  width:100%;
-  padding:14px;
-  border-radius:16px;
-  border:none;
-  font-size:1.05em;
-  font-weight:700;
-  cursor:pointer;
-  transition:0.2s ease;
-}
-
-.submit{
-  background:var(--main);
-  color:var(--text);
-}
-
-.submit:hover{
-  transform:translateY(-2px);
-  box-shadow:0 10px 25px rgba(0,0,0,0.25);
-}
-
-.login{
-  margin-top:10px;
-  background:transparent;
-  border:2px solid var(--main);
-  color:var(--texts);
-}
-
-.login:hover{
-  background:var(--main);
-  color:var(--text);
-}
-
-/* ===== MESSAGE ===== */
-#message{
-  text-align:center;
-  margin-top:15px;
-  font-weight:600;
-}
-
-/* ===== TRANSITIONS ===== */
-body, .container, input{
-  transition:background 0.3s ease, color 0.3s ease;
-}
-</style>
+<script src="assets/app.js"></script>
 </head>
 
-<body>
+<body class="auth-body">
 
-<div class="container">
-  <h3>Create Account</h3>
-  <p class="subtitle">Join the Vibe ✨</p>
+<main class="auth-card" aria-labelledby="authTitle">
+  <div class="auth-brand">
+    <span class="brand-mark"><i data-feather="message-circle"></i></span>
+    <h1 id="authTitle">Create account</h1>
+  </div>
+  <p class="auth-sub">Join VibeChat — share posts, vibe in chats, build groups.</p>
 
-  <form id="signup">
-    <div class="input-row">
-      <div class="input-group">
-        <i data-feather="user" class="icon"></i>
-        <input id="firstName" placeholder=" " required>
-        <label>First Name</label>
+  <div id="formError" class="form-error" role="alert">
+    <i data-feather="alert-circle"></i><span></span>
+  </div>
+
+  <form id="signupForm" novalidate>
+    <div class="auth-row">
+      <div class="field">
+        <i data-feather="user" class="field-icon"></i>
+        <input id="firstName" placeholder=" " required autocomplete="given-name">
+        <label for="firstName">First name</label>
       </div>
-      <div class="input-group">
-        <i data-feather="user" class="icon"></i>
-        <input id="secondName" placeholder=" " required>
-        <label>Last Name</label>
+      <div class="field">
+        <i data-feather="user" class="field-icon"></i>
+        <input id="lastName" placeholder=" " required autocomplete="family-name">
+        <label for="lastName">Last name</label>
       </div>
     </div>
 
-    <div class="input-group">
-      <i data-feather="mail" class="icon"></i>
-      <input id="email" type="email" placeholder=" " required>
-      <label>Email</label>
+    <div class="field">
+      <i data-feather="mail" class="field-icon"></i>
+      <input id="email" type="email" placeholder=" " required autocomplete="email">
+      <label for="email">Email</label>
     </div>
 
-    <div class="input-group">
-      <i data-feather="lock" class="icon"></i>
-      <input id="password" type="password" placeholder=" " required>
-      <label>Password</label>
+    <div class="field">
+      <i data-feather="lock" class="field-icon"></i>
+      <input id="password" type="password" placeholder=" " required minlength="6" autocomplete="new-password">
+      <label for="password">Password</label>
+    </div>
+    <p class="form-hint">At least 6 characters.</p>
+
+    <div class="field">
+      <i data-feather="shield" class="field-icon"></i>
+      <input id="confirmPassword" type="password" placeholder=" " required autocomplete="new-password">
+      <label for="confirmPassword">Confirm password</label>
     </div>
 
-    <div class="input-group">
-      <i data-feather="shield" class="icon"></i>
-      <input id="confirmPassword" type="password" placeholder=" " required>
-      <label>Confirm Password</label>
-    </div>
-
-    <button class="submit" type="submit">Sign Up</button>
-    <button type="button" class="login" id="login">Log In</button>
+    <button type="submit" class="btn btn-primary btn-block" id="signupBtn">Create account</button>
   </form>
 
-
-  <p id="message"></p>
-</div>
+  <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+</main>
 
 <script>
 feather.replace();
 
-/* Sync theme */
-if(localStorage.getItem("theme") === "dark"){
-  document.body.classList.add("dark");
+const form = document.getElementById('signupForm');
+const errorBox = document.getElementById('formError');
+const errorText = errorBox.querySelector('span');
+
+function showError(msg) {
+  errorText.textContent = msg;
+  errorBox.classList.add('show');
 }
 
-/* Signup logic (your original, cleaned) */
-const signup = document.getElementById("signup");
-const message = document.getElementById("message");
-
-signup.addEventListener("submit", e => {
+form.addEventListener('submit', (e) => {
   e.preventDefault();
+  errorBox.classList.remove('show');
 
-  const firstName = document.getElementById("firstName").value.trim();
-  const secondName = document.getElementById("secondName").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value.trim();
-  const confirmPassword = document.getElementById("confirmPassword").value.trim();
+  const firstName = document.getElementById('firstName').value.trim();
+  const lastName = document.getElementById('lastName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const confirmPassword = document.getElementById('confirmPassword').value;
 
-  if(!firstName || !secondName || !email || !password || !confirmPassword){
-    message.textContent = "Fill out all fields";
-    message.style.color = "red";
+  if (!firstName || !lastName || !email || !password || !confirmPassword) {
+    showError('Please fill out every field.');
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showError('Enter a valid email address.');
+    return;
+  }
+  if (password.length < 6) {
+    showError('Password must be at least 6 characters.');
+    return;
+  }
+  if (password !== confirmPassword) {
+    showError('Passwords do not match.');
     return;
   }
 
-  if(password.length < 6){
-    message.textContent = "Password must be at least 6 characters";
-    message.style.color = "red";
-    return;
-  }
+  localStorage.setItem('username', (firstName + ' ' + lastName).trim());
+  localStorage.setItem('email', email);
+  localStorage.setItem('password', password);
 
-  if(password !== confirmPassword){
-    message.textContent = "Passwords do not match";
-    message.style.color = "red";
-    return;
-  }
-
-  // Save user data for other pages (profile uses 'username' and 'email')
-  const username = `${firstName} ${secondName}`.trim();
-  localStorage.setItem("username", username);
-  localStorage.setItem("email", email);
-  localStorage.setItem("password", password);
-
-  message.textContent = "Signup successful 🎉";
-  message.style.color = "green";
-
-  setTimeout(() => {
-    window.location.href = "dashboard.html";
-  }, 900);
+  const btn = document.getElementById('signupBtn');
+  btn.disabled = true;
+  btn.textContent = 'Creating account…';
+  setTimeout(() => { location.href = 'dashboard.html'; }, 600);
 });
-
-
-document.getElementById("login").onclick = () => {
-  window.location.href = "login.html";
-};
 </script>
 
 </body>

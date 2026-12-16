@@ -1,78 +1,74 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdn.jsdelivr.net/npm/feather-icons"></script>
-  
-    <title>VibeChat | About</title>
-  <style>
-  *{margin: 0; padding: 0;}
-body{background: var(--bg);}
-@media (max-width: 500px){.searchInput.active{width: 60vw;}}
-:root{ --main: #0d6efd; --bg: #ffffff; --text: #111827; --texts: #0d6efd;}
-.dark{ --main: #60a5fa; --bg: #0b1220; --text: #e6eef8; --texts: #cbd5e1;}
-header{ position: fixed; width: 100%; display: flex; padding: 10px; align-items: center; justify-content: space-between; z-index: 1000;}
-header p{color: var(--main); font-size: 1.3em; cursor: pointer;}
-.menu{color: var(--main); cursor: pointer; margin-right: 20px}
-.menuBar{display: flex; position: relative; align-items: center; overflow: visible; transition: 0.15s ease;}
-.menuCnt{display: none; background: var(--main); border-radius: 10px; top: 50px; right: -90px; position: absolute; z-index: 999; overflow: hidden; padding: 15px 25px; width: auto; color: var(--text); transition: 0.15s ease; font-size: 1.2em;}
-#modeToggle{display: none;}
-a{text-decoration: none; color: var(--text);}
-.menuCnt.display{display: block; opacity: 1; transform: translateY(-20px); line-height: 26px;}
-h3{font-family: sans-serif; font-weight: 900; color: var(--texts); font-size: 1.3em; text-align: center;}
-/* End of Header and Footer Style */
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VibeChat | FAQ</title>
+<script>document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark');</script>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/feather-icons"></script>
+<script src="../assets/app.js"></script>
+</head>
 
+<body>
+<header class="doc-header">
+  <button class="back-btn" onclick="location.href='../dashboard.html'" aria-label="Back to app"><i data-feather="arrow-left"></i></button>
+  <span class="brand"><span class="brand-mark"><i data-feather="message-circle"></i></span>VibeChat</span>
+  <div class="header-anchor" style="margin-left:auto;">
+    <button class="icon-btn" id="menuBtn" aria-label="Menu"><i data-feather="menu"></i></button>
+    <div class="dropdown align-right" id="menuDropdown">
+      <a href="about.html"><i data-feather="chevron-right"></i>About</a>
+      <a href="contact.html"><i data-feather="chevron-right"></i>Contact</a>
+      <a href="privacy.html"><i data-feather="chevron-right"></i>Privacy Policy</a>
+      <a href="terms.html"><i data-feather="chevron-right"></i>Terms</a>
+      <a href="FAQ.html"><i data-feather="chevron-right"></i>FAQ</a>
+    </div>
+  </div>
+</header>
 
-  </style>
-    </head>
-    <body>
-    <header>
-      <p id="backArrow">&#8592</p>
-              <h3>FAQ</h3>
-        <!-- Menu Bar -->
-        <div class="menuBar">
-           <i data-feather="menu" class="menu" id="menu"></i>
-            <div class="menuCnt" id="menuCnt" tabindex="0">
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="terms.html">Terms</a>
-            <a href="FAQ.html">FAQ</a>
-            </div>
-      </div>
-        </header>
-        
-        
-        <footer>
-         </footer>
+<main class="doc-main">
+  <h1 class="doc-title">Frequently asked questions</h1>
+  <p class="doc-updated">Short answers to the things people ask most.</p>
+
+  <details class="faq-item" open>
+    <summary>How do I create an account?</summary>
+    <p class="faq-a">Open <a href="../signup.html">Sign up</a>, enter your name, email and a password of at least 6 characters. You'll land straight on your feed.</p>
+  </details>
+
+  <details class="faq-item">
+    <summary>Where is my data stored?</summary>
+    <p class="faq-a">In this version everything — posts, chats, groups, your profile — is stored locally in your browser. Clearing your browser data or using another device means starting fresh.</p>
+  </details>
+
+  <details class="faq-item">
+    <summary>How do I change my profile picture?</summary>
+    <p class="faq-a">Go to your <a href="../profile.html">profile</a>, tap "Change photo" and pick an image. It appears in the header and next to your posts instantly.</p>
+  </details>
+
+  <details class="faq-item">
+    <summary>Can I create a group?</summary>
+    <p class="faq-a">Yes — tap the + button in the bottom bar, give your group a name and an optional picture. It gets its own chat you can open from the Groups tab.</p>
+  </details>
+
+  <details class="faq-item">
+    <summary>How do reactions work in chats?</summary>
+    <p class="faq-a">Hover over (or tap) any message bubble and pick ❤️ or 🔥. Tap a reaction again to remove it.</p>
+  </details>
+
+  <details class="faq-item">
+    <summary>I forgot my password. What now?</summary>
+    <p class="faq-a">Use <a href="../reset.html">Reset password</a> and enter your email. Because accounts are stored locally in this version, clearing site data and signing up again also works.</p>
+  </details>
+
+  <details class="faq-item">
+    <summary>Does dark mode sync?</summary>
+    <p class="faq-a">Toggle it from the moon/sun button in the header on any page — your choice is remembered across the whole app.</p>
+  </details>
+</main>
+
 <script>
-          feather.replace();
-
-    const $ = id => document.getElementById(id)
-  /* Auto-sync theme with dashboard */
-if (localStorage.getItem("theme") === "dark") {
-  document.body.classList.add("dark");
-}
-    const menu = $("menu")
-    const menuCnt = $("menuCnt");
-    if (menu && menuCnt) {
-      menu.addEventListener('click', () =>{
-         menuCnt.classList.toggle('display');
-         if(menuCnt.classList.contains('display')){
-             menuCnt.focus();
-         }
-      });
-    }
-
-    const backArrow = $("backArrow");
-    if (backArrow) backArrow.addEventListener("click", () => history.back());
-
-document.addEventListener("click", (e) => {
-    if(!menu.contains(e.target) && !menuCnt.contains(e.target)){
-        menuCnt.classList.remove("display");
-    }
-});
-      </script>   
-    </body>
+feather.replace();
+VC.bindDropdown(document.getElementById('menuBtn'), document.getElementById('menuDropdown'));
+</script>
+</body>
 </html>

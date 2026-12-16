@@ -1,78 +1,82 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdn.jsdelivr.net/npm/feather-icons"></script>
-  
-    <title>VibeChat | About</title>
-  <style>
-  *{margin: 0; padding: 0;}
-body{background: var(--bg);}
-@media (max-width: 500px){.searchInput.active{width: 60vw;}}
-:root{ --main: #0d6efd; --bg: #ffffff; --text: #111827; --texts: #0d6efd;}
-.dark{ --main: #60a5fa; --bg: #0b1220; --text: #e6eef8; --texts: #cbd5e1;}
-header{ position: fixed; width: 100%; display: flex; padding: 10px; align-items: center; justify-content: space-between; z-index: 1000;}
-header p{color: var(--main); font-size: 1.3em; cursor: pointer;}
-.menu{color: var(--main); cursor: pointer; margin-right: 20px}
-.menuBar{display: flex; position: relative; align-items: center; overflow: visible; transition: 0.15s ease;}
-.menuCnt{display: none; background: var(--main); border-radius: 10px; top: 50px; right: -90px; position: absolute; z-index: 999; overflow: hidden; padding: 15px 25px; width: auto; color: var(--text); transition: 0.15s ease; font-size: 1.2em;}
-#modeToggle{display: none;}
-a{text-decoration: none; color: var(--text);}
-.menuCnt.display{display: block; opacity: 1; transform: translateY(-20px); line-height: 26px;}
-h3{font-family: sans-serif; font-weight: 900; color: var(--texts); font-size: 1.3em; text-align: center;}
-/* End of Header and Footer Style */
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VibeChat | About</title>
+<script>document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark');</script>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/feather-icons"></script>
+<script src="../assets/app.js"></script>
+</head>
 
+<body>
+<header class="doc-header">
+  <button class="back-btn" onclick="location.href='../dashboard.html'" aria-label="Back to app"><i data-feather="arrow-left"></i></button>
+  <span class="brand"><span class="brand-mark"><i data-feather="message-circle"></i></span>VibeChat</span>
+  <div class="header-anchor" style="margin-left:auto;">
+    <button class="icon-btn" id="menuBtn" aria-label="Menu"><i data-feather="menu"></i></button>
+    <div class="dropdown align-right" id="menuDropdown">
+      <a href="about.html"><i data-feather="chevron-right"></i>About</a>
+      <a href="contact.html"><i data-feather="chevron-right"></i>Contact</a>
+      <a href="privacy.html"><i data-feather="chevron-right"></i>Privacy Policy</a>
+      <a href="terms.html"><i data-feather="chevron-right"></i>Terms</a>
+      <a href="FAQ.html"><i data-feather="chevron-right"></i>FAQ</a>
+    </div>
+  </div>
+</header>
 
-  </style>
-    </head>
-    <body>
-    <header>
-      <p id="backArrow">&#8592</p>
-              <h3>About</h3>
-        <!-- Menu Bar -->
-        <div class="menuBar">
-           <i data-feather="menu" class="menu" id="menu"></i>
-            <div class="menuCnt" id="menuCnt" tabindex="0">
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="terms.html">Terms</a>
-            <a href="FAQ.html">FAQ</a>
-            </div>
+<main class="doc-main">
+  <h1 class="doc-title">About VibeChat</h1>
+  <p class="doc-updated">Share the moment. Keep the vibe.</p>
+
+  <div class="doc-section">
+    <p>VibeChat is a lightweight social space where you can share posts, chat privately, and build communities — without noise, ads, or algorithms deciding what you see. Your feed is simply the people and groups you choose.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2>What you can do</h2>
+    <div class="feature-grid">
+      <div class="card feature-card">
+        <div class="feature-icon"><i data-feather="camera"></i></div>
+        <h3>Share posts</h3>
+        <p>Post photos and updates, react with likes, and keep comment threads going.</p>
       </div>
-        </header>
-        
-        
-        <footer>
-         </footer>
+      <div class="card feature-card">
+        <div class="feature-icon"><i data-feather="message-circle"></i></div>
+        <h3>Chat privately</h3>
+        <p>One-on-one conversations with reactions, emoji, and image sharing.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon"><i data-feather="users"></i></div>
+        <h3>Build communities</h3>
+        <p>Create groups with their own identity, cover photo, and shared chat.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon"><i data-feather="moon"></i></div>
+        <h3>Own your theme</h3>
+        <p>A clean light and dark mode that follows you across every page.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-section">
+    <h2>Our principles</h2>
+    <ul>
+      <li>Your data stays on your device in this version — nothing is uploaded to a server.</li>
+      <li>No engagement bait: chronological feeds, no infinite scroll tricks.</li>
+      <li>Designed mobile-first, but just as comfortable on a big screen.</li>
+    </ul>
+  </div>
+
+  <div class="doc-section">
+    <p>Questions? <a href="contact.html">Get in touch</a> — we'd love to hear from you.</p>
+  </div>
+</main>
+
 <script>
-          feather.replace();
-
-    const $ = id => document.getElementById(id)
-  /* Auto-sync theme with dashboard */
-if (localStorage.getItem("theme") === "dark") {
-  document.body.classList.add("dark");
-}
-    const menu = $("menu")
-    const menuCnt = $("menuCnt");
-    if (menu && menuCnt) {
-      menu.addEventListener('click', () =>{
-         menuCnt.classList.toggle('display');
-         if(menuCnt.classList.contains('display')){
-             menuCnt.focus();
-         }
-      });
-    }
-
-    const backArrow = $("backArrow");
-    if (backArrow) backArrow.addEventListener("click", () => history.back());
-
-document.addEventListener("click", (e) => {
-    if(!menu.contains(e.target) && !menuCnt.contains(e.target)){
-        menuCnt.classList.remove("display");
-    }
-});
-      </script>   
-    </body>
+feather.replace();
+VC.bindDropdown(document.getElementById('menuBtn'), document.getElementById('menuDropdown'));
+</script>
+</body>
 </html>
