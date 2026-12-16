@@ -1,220 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VibeChat | Reset password</title>
-
+<script>document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark');</script>
+<link rel="stylesheet" href="assets/styles.css">
 <script src="https://cdn.jsdelivr.net/npm/feather-icons"></script>
-
-<style>
-/* ===== GLOBAL THEME (same as dashboard) ===== */
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-:root{
-  --main: #0d6efd;
-  --bg: #ffffff;
-  --text: #111827;
-  --texts: #0d6efd;
-}
-
-.dark{
-  --main: #60a5fa;
-  --bg: #0b1220;
-  --text: #e6eef8;
-  --texts: #cbd5e1;
-}
-
-body{
-  height: 100vh;
-  background: linear-gradient(135deg, var(--main), #6a5cff);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: sans-serif;
-  overflow: hidden;
-}
-
-/* ===== LOGIN CARD ===== */
-.login-wrapper{
-  background: var(--bg);
-  width: min(90%, 380px);
-  padding: 35px 30px;
-  border-radius: 20px;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
-  animation: slideUp 0.8s ease;
-}
-
-@keyframes slideUp{
-  from{ transform: translateY(40px); opacity: 0; }
-  to{ transform: translateY(0); opacity: 1; }
-}
-
-.login-title{
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-.login-title h3{
-  color: var(--texts);
-  font-size: 1.3em;
-  font-weight: 900;
-}
-
-.login-title p{
-  color: gray;
-  font-size: 0.95em;
-}
-
-/* ===== INPUTS ===== */
-.input-group{
-  position: relative;
-  margin-bottom: 20px;
-}
-
-.input-group input{
-  width: 100%;
-  padding: 14px 45px;
-  border-radius: 12px;
-  border: 2px solid var(--main);
-  background: transparent;
-  color: var(--text);
-  outline: none;
-  font-size: 1em;
-}
-
-.input-group label{
-  position: absolute;
-  top: 50%;
-  left: 45px;
-  transform: translateY(-50%);
-  color: gray;
-  pointer-events: none;
-  transition: 0.3s ease;
-  background: var(--bg);
-  padding: 0 6px;
-}
-
-.input-group input:focus + label,
-.input-group input:not(:placeholder-shown) + label{
-  top: -8px;
-  font-size: 0.75em;
-  color: var(--main);
-}
-
-.input-icon{
-  position: absolute;
-  top: 50%;
-  left: 14px;
-  transform: translateY(-50%);
-  color: var(--main);
-}
-
-/* ===== BUTTON ===== */
-.login-btn{
-  width: 100%;
-  margin-top: 10px;
-  padding: 14px;
-  border-radius: 14px;
-  border: none;
-  background: var(--main);
-  color: var(--text);
-  font-size: 1.1em;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.login-btn[disabled]{ opacity: 0.7; cursor: default; }
-
-.login-btn:hover:enabled{
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-}
-
-.login-btn:active{
-  transform: scale(0.96);
-}
-
-/* ===== FOOTER ===== */
-.login-footer{
-  text-align: center;
-  margin-top: 18px;
-  font-size: 0.9em;
-}
-
-.login-footer a{
-  color: var(--main);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.login-footer p{
-  color: grey;
-}
-
-/* ===== MESSAGES ===== */
-#message{ text-align:center; margin-top:12px; min-height:22px; font-weight:600; }
-
-/* ===== DARK MODE SMOOTHNESS ===== */
-body, .login-wrapper, input{
-  transition: background 0.3s ease, color 0.3s ease;
-}
-.resend-btn{ margin-left:8px; padding:8px 12px; border-radius:10px; border:2px solid var(--main); background:transparent; color:var(--texts); cursor:pointer; font-weight:700; }
-</style>
+<script src="assets/app.js"></script>
 </head>
 
-<body>
-<div class="login-wrapper" role="main" aria-labelledby="title">
-  <div class="login-title">
-    <h3 id="title">Reset Password</h3>
-    <p>Your recent email✨</p>
-  </div>
+<body class="auth-body">
 
-  <form id="loginForm" autocomplete="off" novalidate>
-    
-    <div class="input-group">
-      <i data-feather="mail" class="input-icon" aria-hidden="true"></i>
-      <input id="email" type="email" required placeholder=" " />
+<main class="auth-card" aria-labelledby="authTitle">
+  <div class="auth-brand">
+    <span class="brand-mark"><i data-feather="message-circle"></i></span>
+    <h1 id="authTitle">Reset password</h1>
+  </div>
+  <p class="auth-sub">Enter the email on your account and we'll send a reset link.</p>
+
+  <form id="resetForm" autocomplete="off" novalidate>
+    <div class="field">
+      <i data-feather="mail" class="field-icon"></i>
+      <input id="email" type="email" placeholder=" " required autocomplete="email">
       <label for="email">Email</label>
     </div>
 
-    <button id="loginBtn" class="login-btn" type="submit" aria-live="polite">Reset Password</button>
+    <button type="submit" class="btn btn-primary btn-block" id="resetBtn">Send reset link</button>
   </form>
 
-  <div id="message" role="status" aria-live="polite"></div>
-  <div class="login-footer">
-    <p>Back to <a href="login.html">Login</a></p>
+  <div id="successBox" class="form-success" role="status" aria-live="polite" style="display:none;">
+    <i data-feather="check-circle"></i><span></span>
   </div>
 
-</div>
+  <p class="auth-switch">Remembered it? <a href="login.html">Back to login</a></p>
+</main>
 
 <script>
 feather.replace();
-/* Auto-sync theme with dashboard (do not store identity in localStorage) */
-if (localStorage.getItem("theme") === "dark") {
-  document.body.classList.add("dark");
-}
 
-const form = document.getElementById("loginForm");
-const btn = document.getElementById("loginBtn");
-const message = document.getElementById("message");
+const form = document.getElementById('resetForm');
+const successBox = document.getElementById('successBox');
+const successText = successBox.querySelector('span');
+const resetBtn = document.getElementById('resetBtn');
 
-form.addEventListener("submit", e => {
+form.addEventListener('submit', (e) => {
   e.preventDefault();
-  const email = document.getElementById("email").value.trim();
+  const email = document.getElementById('email').value.trim();
 
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    message.textContent = "Enter a valid email address";
-    message.style.color = "red";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    VC.toast('Enter a valid email address', 'error');
     return;
   }
 
-  btn.disabled = true;
-  btn.textContent = "Sending...";
-  message.textContent = `Reset link sent to ${email}`;
-  message.style.color = "green";
+  resetBtn.disabled = true;
+  resetBtn.textContent = 'Sending…';
+  successText.textContent = 'If an account exists for ' + email + ', a reset link is on its way.';
+  successBox.style.display = 'flex';
+  feather.replace();
 });
 </script>
+
 </body>
 </html>

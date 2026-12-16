@@ -2,478 +2,263 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>VibeChat | Chats</title>
-
-<!-- External Resources -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>VibeChat | Chat</title>
+<script>document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark');</script>
+<link rel="stylesheet" href="assets/styles.css">
 <script src="https://cdn.jsdelivr.net/npm/feather-icons"></script>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
-
-:root {
-    --primary: #0d6efd;
-    --primary-soft: #e7f0ff;
-    --bg-body: #f8fafc;
-    --bg-chat: #ffffff;
-    --text-main: #1e293b;
-    --text-muted: #64748b;
-    --bubble-me: #0d6efd;
-    --bubble-other: #f1f5f9;
-    --glass: rgba(255, 255, 255, 0.85);
-}
-
-.dark {
-    --primary: #3b82f6;
-    --primary-soft: #1e293b;
-    --bg-body: #0b1222;
-    --bg-chat: #111b27;
-    --text-main: #f1f5f9;
-    --text-muted: #94a3b8;
-    --bubble-me: #3b82f6;
-    --bubble-other: #1e293b;
-    --glass: rgba(11, 18, 34, 0.85);
-}
-
-body {
-    background: var(--bg-body);
-    height: 100vh;
-    color: var(--text-main);
-    overflow: hidden;
-}
-
-/* HEADER */
-header {
-    position: fixed;
-    top: 0; width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 20px;
-    background: var(--glass);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(0,0,0,0.05);
-    z-index: 100;
-}
-
-.icons { display: flex; align-items: center; gap: 12px; }
-.profile {
-    width: 44px; height: 44px;
-    border: 2.5px solid var(--primary);
-    border-radius: 14px;
-    background-size: cover;
-    background-position: center;
-    background-color: var(--primary-soft);
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.15);
-}
-
-.userStats h4 { font-size: 1rem; font-weight: 700; color: var(--text-main); }
-.status { font-size: 0.75rem; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
-
-.menuBar { position: relative; }
-.menu-btn { 
-    background: none; border: none; cursor: pointer; color: var(--text-muted); 
-    padding: 8px; border-radius: 12px; transition: 0.2s;
-}
-.menu-btn:hover { background: var(--primary-soft); color: var(--primary); }
-
-.menuCnt {
-    position: absolute;
-    top: 50px; right: 0;
-    background: var(--bg-chat);
-    border-radius: 16px;
-    display: none;
-    padding: 8px;
-    min-width: 180px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
-    border: 1px solid rgba(0,0,0,0.08);
-    animation: slideIn 0.2s ease-out;
-}
-@keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
-
-.menuCnt a {
-    display: flex; align-items: center; gap: 10px;
-    color: var(--text-main); text-decoration: none;
-    padding: 10px 14px; font-size: 0.9rem; font-weight: 500;
-    border-radius: 10px; transition: 0.2s;
-}
-.menuCnt a:hover { background: var(--primary-soft); color: var(--primary); }
-.menuCnt.display { display: block; }
-
-/* CHAT BOX */
-#chatBox {
-    padding: 90px 20px 120px;
-    height: 100vh;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    scroll-behavior: smooth;
-}
-
-/* MESSAGE BUBBLES */
-.msg-container {
-    display: flex;
-    flex-direction: column;
-    max-width: 80%;
-    position: relative;
-    margin-bottom: 4px;
-}
-.msg-container.me { align-self: flex-end; }
-.msg-container.other { align-self: flex-start; }
-
-.sender-tag {
-    font-size: 0.65rem; font-weight: 800;
-    margin: 0 4px 2px; color: var(--text-muted);
-    text-transform: uppercase; letter-spacing: 0.05em;
-}
-
-.bubble {
-    padding: 12px 16px;
-    border-radius: 20px;
-    font-size: 0.95rem;
-    line-height: 1.5;
-    position: relative;
-    transition: transform 0.2s;
-}
-
-.me .bubble {
-    background: var(--bubble-me);
-    color: #fff;
-    border-bottom-right-radius: 4px;
-    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.2);
-}
-
-.other .bubble {
-    background: var(--bubble-other);
-    color: var(--text-main);
-    border-bottom-left-radius: 4px;
-    border: 1px solid rgba(0,0,0,0.03);
-}
-
-.msg-file {
-    max-width: 200px; border-radius: 12px; margin-bottom: 8px; display: block;
-    cursor: pointer;
-}
-
-/* REACTIONS */
-.reactions {
-    display: flex; gap: 4px; margin-top: -8px; margin-left: 10px; z-index: 5;
-}
-.me .reactions { justify-content: flex-end; margin-left: 0; margin-right: 10px; }
-
-.reaction-pill {
-    background: var(--bg-chat);
-    border: 1px solid rgba(0,0,0,0.05);
-    padding: 2px 6px; border-radius: 10px;
-    font-size: 0.75rem; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    cursor: pointer;
-}
-
-.bubble-actions {
-    position: absolute; top: 0; right: -40px; display: none;
-    background: var(--bg-chat); border-radius: 20px; padding: 4px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-}
-.msg-container.me .bubble-actions { right: auto; left: -40px; }
-.msg-container:hover .bubble-actions { display: flex; }
-
-.action-btn { background: none; border: none; cursor: pointer; padding: 4px; color: var(--text-muted); }
-.action-btn:hover { color: var(--primary); }
-
-.time-stamp {
-    font-size: 0.6rem; opacity: 0.6; margin-top: 4px; font-weight: 600;
-}
-.me .time-stamp { text-align: right; }
-
-/* FOOTER & COMPOSER */
-footer {
-    position: fixed; bottom: 0; width: 100%;
-    background: var(--glass); backdrop-filter: blur(12px);
-    padding: 16px 20px 24px;
-    border-top: 1px solid rgba(0,0,0,0.05);
-}
-
-.composer-card {
-    background: var(--bg-chat);
-    border-radius: 24px;
-    padding: 6px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-    max-width: 900px; margin: 0 auto;
-}
-
-.composer-btn {
-    width: 40px; height: 40px; border-radius: 50%;
-    border: none; background: none; color: var(--text-muted);
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: 0.2s;
-}
-.composer-btn:hover { background: var(--primary-soft); color: var(--primary); }
-
-input#messageInput {
-    flex: 1; border: none; background: none;
-    padding: 10px 4px; font-size: 0.95rem; color: var(--text-main);
-    outline: none;
-}
-
-.send-btn {
-    background: var(--primary); color: white;
-    width: 42px; height: 42px; border-radius: 50%;
-    border: none; display: flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
-    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
-}
-.send-btn:active { transform: scale(0.9); }
-
-/* EMOJI PICKER POPUP */
-.emoji-drawer {
-    position: absolute; bottom: 90px; left: 20px;
-    background: var(--bg-chat); border-radius: 16px;
-    padding: 12px; width: 280px; display: none;
-    grid-template-columns: repeat(6, 1fr); gap: 8px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.15); border: 1px solid rgba(0,0,0,0.05);
-    z-index: 200;
-}
-.emoji-drawer.active { display: grid; }
-.emoji-item { font-size: 1.4rem; cursor: pointer; text-align: center; border-radius: 8px; transition: 0.1s; }
-.emoji-item:hover { transform: scale(1.2); background: var(--primary-soft); }
-
-#chatBox::-webkit-scrollbar { width: 4px; }
-#chatBox::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 10px; }
-</style>
+<script src="assets/app.js"></script>
 </head>
-<body>
 
-<header>
-  <div class="icons">
-    <div id="groupProfile" class="profile" onclick="changeGroupPic()"></div>
-    <div class="userStats">
-      <h4 id="groupName">VibeChat</h4>
-      <p class="status" id="groupStatus">Connecting...</p>
+<body class="chat-page-body">
+
+<header class="chat-header">
+  <button class="back-btn" id="backBtn" aria-label="Back to chats"><i data-feather="arrow-left"></i></button>
+  <div class="chat-peer">
+    <div class="avatar avatar-circle" id="peerAvatar" aria-hidden="true"></div>
+    <div style="min-width:0;">
+      <p class="peer-name" id="peerName">VibeChat</p>
+      <p class="peer-status"><span class="dot"></span><span id="peerStatus">Connecting…</span></p>
     </div>
   </div>
-
-  <div class="menuBar">
-    <button class="menu-btn" id="menuToggle"><i data-feather="more-vertical"></i></button>
-    <div class="menuCnt" id="menuCnt">
-      <a href="#" onclick="editGroup()"><i data-feather="edit-2" style="width:16px"></i> Rename</a>
-      <a href="#" onclick="changeGroupPic()"><i data-feather="image" style="width:16px"></i> Cover Photo</a>
-      <div style="height:1px; background: rgba(0,0,0,0.05); margin: 4px 0;"></div>
-      <a href="#" onclick="deleteGroup()" style="color:#ef4444"><i data-feather="trash-2" style="width:16px"></i> End Vibe</a>
+  <div class="header-anchor">
+    <button class="icon-btn" id="chatMenuBtn" aria-label="Chat options"><i data-feather="more-vertical"></i></button>
+    <div class="dropdown align-right" id="chatMenuDropdown">
+      <button class="dropdown-item" id="renameGroup"><i data-feather="edit-2"></i>Rename</button>
+      <button class="dropdown-item" id="groupPhoto"><i data-feather="image"></i>Cover photo</button>
+      <div class="dropdown-divider"></div>
+      <button class="dropdown-item" id="deleteGroup" style="color:var(--danger);"><i data-feather="trash-2"></i>End this vibe</button>
     </div>
   </div>
 </header>
 
-<!-- Emoji Drawer -->
-<div class="emoji-drawer" id="emojiDrawer">
-    <div class="emoji-item">❤️</div><div class="emoji-item">😂</div><div class="emoji-item">🔥</div>
-    <div class="emoji-item">🙌</div><div class="emoji-item">👍</div><div class="emoji-item">✨</div>
-    <div class="emoji-item">😍</div><div class="emoji-item">😢</div><div class="emoji-item">🤔</div>
-    <div class="emoji-item">😎</div><div class="emoji-item">💯</div><div class="emoji-item">💀</div>
-    <div class="emoji-item">🚀</div><div class="emoji-item">🎉</div><div class="emoji-item">👀</div>
-    <div class="emoji-item">👋</div><div class="emoji-item">⚡</div><div class="emoji-item">🌈</div>
-</div>
+<!-- Emoji drawer -->
+<div class="emoji-drawer" id="emojiDrawer" role="menu" aria-label="Emoji picker"></div>
 
-<div id="chatBox"></div>
+<div id="chatScroll" aria-live="polite"></div>
 
-<footer>
+<footer class="chat-composer">
   <div class="composer-card">
-    <button class="composer-btn" id="emojiBtn"><i data-feather="smile"></i></button>
-    <button class="composer-btn" onclick="triggerFileUpload()"><i data-feather="paperclip"></i></button>
-    <input id="messageInput" placeholder="Vibe something..." autocomplete="off">
-    <button class="send-btn" id="sendBtn">
-      <i data-feather="send"></i>
-    </button>
+    <button class="round-btn" id="emojiBtn" aria-label="Emoji"><i data-feather="smile"></i></button>
+    <button class="round-btn" id="attachBtn" aria-label="Attach image"><i data-feather="paperclip"></i></button>
+    <input id="messageInput" placeholder="Vibe something…" autocomplete="off" aria-label="Message">
+    <button class="send-btn" id="sendBtn" aria-label="Send"><i data-feather="send"></i></button>
   </div>
 </footer>
 
 <script>
 feather.replace();
-const $ = id => document.getElementById(id);
 
-  /* Sync theme */
-if(localStorage.getItem("theme") === "dark"){
-  document.body.classList.add("dark");
-}
-  
-// Storage & Context Setup
-function safeParseJSON(v){ try{ return v ? JSON.parse(v) : null } catch(e){ return null } }
-function escapeHTML(str) {
-  if (typeof str !== 'string') return '';
-  return str.replace(/[&"'<>]/g, c => ({'&':'&amp;','"':'&quot;',"'":'&#39;','<':'&lt;','>':'&gt;'})[c]);
-}
+const $ = (id) => document.getElementById(id);
 
-let activeGroupId = localStorage.getItem("activeGroupId");
-let activeChatUser = safeParseJSON(localStorage.getItem("activeChatUser"));
-let chatType = activeGroupId ? 'group' : (activeChatUser ? 'private' : 'redirect');
+const EMOJIS = ['❤️', '😂', '🔥', '🙌', '👍', '✨', '😍', '😢', '🤔', '😎', '💯', '💀', '🚀', '🎉', '👀', '👋', '⚡', '🌈'];
+$('emojiDrawer').innerHTML = EMOJIS.map((e) => '<button class="emoji-item">' + e + '</button>').join('');
 
-if(chatType === 'redirect') location.href = 'chats.html';
+/* ---------- Context ---------- */
 
-const chatBox = $("chatBox");
-const input = $("messageInput");
-const sendBtn = $("sendBtn");
-const menuToggle = $("menuToggle");
-const menuCnt = $("menuCnt");
-const emojiBtn = $("emojiBtn");
-const emojiDrawer = $("emojiDrawer");
+const activeGroupId = localStorage.getItem('activeGroupId');
+const activeChatUser = VC.store.get('activeChatUser', null);
+const chatType = activeGroupId ? 'group' : (activeChatUser ? 'private' : 'redirect');
 
-let groups = safeParseJSON(localStorage.getItem('groups')) || [];
-let privateChats = safeParseJSON(localStorage.getItem('privateChats')) || {};
+if (chatType === 'redirect') { location.href = 'chats.html'; }
+
+let groups = VC.store.get('groups', []);
+let privateChats = VC.store.get('privateChats', {});
 let chatData = { messages: [], name: '', image: null };
 
-// Init Menu
-menuToggle.onclick = (e) => { e.stopPropagation(); menuCnt.classList.toggle("display"); };
-document.onclick = () => { menuCnt.classList.remove("display"); emojiDrawer.classList.remove("active"); };
+/* ---------- Header ---------- */
 
-// Emoji Logic
-emojiBtn.onclick = (e) => { e.stopPropagation(); emojiDrawer.classList.toggle("active"); };
-document.querySelectorAll('.emoji-item').forEach(em => {
-    em.onclick = () => { input.value += em.textContent; input.focus(); };
-});
+$('backBtn').addEventListener('click', () => { location.href = 'chats.html'; });
+
+function setPeerAvatar(image, name) {
+  const el = $('peerAvatar');
+  if (image) {
+    el.style.backgroundImage = 'url("' + String(image).replace(/"/g, '%22') + '")';
+    el.textContent = '';
+  } else {
+    el.style.backgroundImage = '';
+    el.textContent = VC.initials(name);
+  }
+}
 
 function initChat() {
-    if (chatType === 'group'){
-        const g = groups.find(x => String(x.id) === String(activeGroupId));
-        if(!g) return;
-        chatData = { ...g, messages: g.messages || [] };
-        $("groupName").textContent = chatData.name;
-        $("groupStatus").textContent = `${(g.members || []).length} members online`;
-        if(g.image) $("groupProfile").style.backgroundImage = `url(${g.image})`;
-    } else {
-        const partnerId = activeChatUser.id || activeChatUser.name;
-        const chatId = [partnerId, 'me'].sort().join('-');
-        chatData.messages = privateChats[chatId] || [];
-        chatData.name = activeChatUser.name;
-        $("groupName").textContent = chatData.name;
-        $("groupStatus").textContent = "Active Vibe";
-        if(activeChatUser.image) $("groupProfile").style.backgroundImage = `url(${activeChatUser.image})`;
-        menuToggle.style.display = 'none';
+  if (chatType === 'group') {
+    const g = groups.find((x) => String(x.id) === String(activeGroupId));
+    if (!g) { location.href = 'group.html'; return; }
+    chatData = Object.assign({}, g, { messages: g.messages || [] });
+    $('peerName').textContent = chatData.name;
+    $('peerStatus').textContent = ((g.members || []).length || 1) + ' members';
+    setPeerAvatar(g.image, g.name);
+  } else {
+    const partnerId = activeChatUser.id || activeChatUser.name;
+    const chatId = [partnerId, 'me'].sort().join('-');
+    chatData.messages = privateChats[chatId] || [];
+    chatData.name = activeChatUser.name;
+    $('peerName').textContent = chatData.name;
+    $('peerStatus').textContent = 'Active now';
+    setPeerAvatar(activeChatUser.image, activeChatUser.name);
+    $('chatMenuBtn').style.display = 'none';
+  }
+  renderMessages();
+}
+
+/* ---------- Messages ---------- */
+
+function renderMessages() {
+  const box = $('chatScroll');
+  const msgs = chatData.messages || [];
+  box.innerHTML = msgs.map((m, idx) => {
+    const isMe = m.sender === 'You';
+    const text = VC.esc(m.text || '');
+    const file = m.file ? '<img src="' + m.file + '" class="msg-img" alt="Shared image">' : '';
+    const time = m.time ? new Date(m.time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+    const reactions = (m.reactions || []).map((r) => '<button class="reaction-pill" data-idx="' + idx + '" data-emoji="' + r + '">' + r + '</button>').join('');
+    const sender = !isMe && chatType === 'group' ? '<span class="msg-sender">' + VC.esc(m.sender) + '</span>' : '';
+    const actions = '<span class="bubble-actions">' +
+        '<button data-react="' + idx + '" data-emoji="❤️" aria-label="React heart">❤️</button>' +
+        '<button data-react="' + idx + '" data-emoji="🔥" aria-label="React fire">🔥</button>' +
+      '</span>';
+    return '<div class="msg-row ' + (isMe ? 'me' : 'other') + '">' +
+        sender +
+        '<div class="bubble">' + actions + file + text + '<div class="msg-time">' + time + '</div></div>' +
+        (reactions ? '<div class="msg-reactions">' + reactions + '</div>' : '') +
+      '</div>';
+  }).join('');
+  box.scrollTop = box.scrollHeight;
+}
+
+function saveContext() {
+  if (chatType === 'group') {
+    const idx = groups.findIndex((g) => String(g.id) === String(activeGroupId));
+    if (idx !== -1) {
+      groups[idx].messages = chatData.messages;
+      VC.store.set('groups', groups);
     }
-    renderMessages();
+  } else {
+    const partnerId = activeChatUser.id || activeChatUser.name;
+    const chatId = [partnerId, 'me'].sort().join('-');
+    privateChats[chatId] = chatData.messages;
+    VC.store.set('privateChats', privateChats);
+  }
 }
 
-function renderMessages(){
-    const msgs = chatData.messages || [];
-    chatBox.innerHTML = msgs.map((m, idx) => {
-        const isMe = m.sender === 'You';
-        const text = escapeHTML(m.text || '');
-        const file = m.file ? `<img src="${m.file}" class="msg-file" onclick="window.open(this.src)">` : '';
-        const time = m.time ? new Date(m.time).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : '';
-        const reactions = m.reactions ? m.reactions.map(r => `<span class="reaction-pill">${r}</span>`).join('') : '';
-        
-        return `
-            <div class="msg-container ${isMe ? 'me' : 'other'}">
-                ${!isMe && chatType === 'group' ? `<span class="sender-tag">${escapeHTML(m.sender)}</span>` : ''}
-                <div class="bubble">
-                    ${file}
-                    ${text}
-                    <div class="time-stamp">${time}</div>
-                    <div class="bubble-actions">
-                        <button class="action-btn" onclick="reactTo(${idx}, '❤️')">❤️</button>
-                        <button class="action-btn" onclick="reactTo(${idx}, '🔥')">🔥</button>
-                    </div>
-                </div>
-                <div class="reactions">${reactions}</div>
-            </div>
-        `;
-    }).join('');
-    chatBox.scrollTop = chatBox.scrollHeight;
+function sendMessage(text, file) {
+  text = (text || '').trim();
+  if (!text && !file) return;
+  chatData.messages.push({ sender: 'You', text: text, file: file || null, time: Date.now(), reactions: [] });
+  saveContext();
+  renderMessages();
 }
 
-function sendMessage(text, file = null){
-    if(!text.trim() && !file) return;
-    const msg = { 
-        sender: 'You', 
-        text: text.trim(), 
-        file: file, 
-        time: Date.now(),
-        reactions: []
+function reactTo(idx, emoji) {
+  const msg = chatData.messages[idx];
+  if (!msg) return;
+  msg.reactions = msg.reactions || [];
+  if (msg.reactions.includes(emoji)) {
+    msg.reactions = msg.reactions.filter((r) => r !== emoji);
+  } else {
+    msg.reactions.push(emoji);
+  }
+  saveContext();
+  renderMessages();
+}
+
+$('chatScroll').addEventListener('click', (e) => {
+  const reactBtn = e.target.closest('[data-react]');
+  if (reactBtn) { reactTo(Number(reactBtn.dataset.react), reactBtn.dataset.emoji); return; }
+  const pill = e.target.closest('.reaction-pill');
+  if (pill) { reactTo(Number(pill.dataset.idx), pill.dataset.emoji); return; }
+  const img = e.target.closest('.msg-img');
+  if (img) window.open(img.src);
+});
+
+/* ---------- Composer ---------- */
+
+const input = $('messageInput');
+
+$('sendBtn').addEventListener('click', () => { sendMessage(input.value); input.value = ''; });
+input.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { sendMessage(input.value); input.value = ''; }
+});
+
+$('emojiBtn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  $('emojiDrawer').classList.toggle('open');
+});
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#emojiDrawer') && !e.target.closest('#emojiBtn')) {
+    $('emojiDrawer').classList.remove('open');
+  }
+});
+
+document.querySelectorAll('.emoji-item').forEach((em) => {
+  em.addEventListener('click', () => { input.value += em.textContent; input.focus(); });
+});
+
+$('attachBtn').addEventListener('click', () => {
+  const f = document.createElement('input');
+  f.type = 'file';
+  f.accept = 'image/*';
+  f.onchange = () => {
+    const file = f.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => sendMessage('', reader.result);
+    reader.readAsDataURL(file);
+  };
+  f.click();
+});
+
+/* ---------- Group actions ---------- */
+
+VC.bindDropdown($('chatMenuBtn'), $('chatMenuDropdown'));
+
+$('renameGroup').addEventListener('click', () => {
+  if (chatType !== 'group') return;
+  const name = prompt('New group name', chatData.name);
+  if (!name) return;
+  const idx = groups.findIndex((g) => String(g.id) === String(activeGroupId));
+  if (idx !== -1) {
+    groups[idx].name = name.trim();
+    VC.store.set('groups', groups);
+  }
+  location.reload();
+});
+
+$('groupPhoto').addEventListener('click', () => {
+  const f = document.createElement('input');
+  f.type = 'file';
+  f.accept = 'image/*';
+  f.onchange = () => {
+    const file = f.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (chatType === 'group') {
+        const idx = groups.findIndex((g) => String(g.id) === String(activeGroupId));
+        if (idx !== -1) groups[idx].image = reader.result;
+        VC.store.set('groups', groups);
+      } else {
+        activeChatUser.image = reader.result;
+        VC.store.set('activeChatUser', activeChatUser);
+      }
+      location.reload();
     };
-    chatData.messages.push(msg);
-    saveContext();
-    renderMessages();
-}
+    reader.readAsDataURL(file);
+  };
+  f.click();
+});
 
-function saveContext(){
-    if(chatType === 'group'){
-        const idx = groups.findIndex(g => String(g.id) === String(activeGroupId));
-        if(idx !== -1) { groups[idx].messages = chatData.messages; localStorage.setItem('groups', JSON.stringify(groups)); }
-    } else {
-        const partnerId = activeChatUser.id || activeChatUser.name;
-        const chatId = [partnerId, 'me'].sort().join('-');
-        privateChats[chatId] = chatData.messages;
-        localStorage.setItem('privateChats', JSON.stringify(privateChats));
-    }
-}
-
-function reactTo(idx, emoji){
-    if(!chatData.messages[idx].reactions) chatData.messages[idx].reactions = [];
-    if(!chatData.messages[idx].reactions.includes(emoji)) {
-        chatData.messages[idx].reactions.push(emoji);
-        saveContext();
-        renderMessages();
-    }
-}
-
-function triggerFileUpload(){
-    const f = document.createElement('input'); f.type='file'; f.accept='image/*';
-    f.onchange = () => {
-        const reader = new FileReader();
-        reader.onload = () => sendMessage('', reader.result);
-        reader.readAsDataURL(f.files[0]);
-    };
-    f.click();
-}
-
-// Event Listeners
-sendBtn.onclick = () => { sendMessage(input.value); input.value = ''; };
-input.onkeydown = e => { if(e.key === 'Enter') { sendMessage(input.value); input.value = ''; } };
-
-/* Group Actions Fallbacks (Same as your original) */
-function editGroup(){
-    const name = prompt('New Group Name', chatData.name);
-    if(name && chatType === 'group'){
-        const idx = groups.findIndex(g => String(g.id) === String(activeGroupId));
-        groups[idx].name = name;
-        localStorage.setItem('groups', JSON.stringify(groups));
-        location.reload();
-    }
-}
-
-function changeGroupPic(){
-    const f = document.createElement('input'); f.type='file'; f.accept='image/*';
-    f.onchange = () => {
-        const reader = new FileReader();
-        reader.onload = () => {
-            if(chatType === 'group'){
-                const idx = groups.findIndex(g => String(g.id) === String(activeGroupId));
-                groups[idx].image = reader.result;
-                localStorage.setItem('groups', JSON.stringify(groups));
-            } else {
-                activeChatUser.image = reader.result;
-                localStorage.setItem('activeChatUser', JSON.stringify(activeChatUser));
-            }
-            location.reload();
-        };
-        reader.readAsDataURL(f.files[0]);
-    };
-    f.click();
-}
-
-function deleteGroup(){
-    if(confirm('Delete Vibe?') && chatType === 'group'){
-        groups = groups.filter(g => String(g.id) !== String(activeGroupId));
-        localStorage.setItem('groups', JSON.stringify(groups));
-        location.href = 'group.html';
-    }
-}
+$('deleteGroup').addEventListener('click', () => {
+  if (chatType !== 'group' || !confirm('End this vibe? The group and its messages will be removed.')) return;
+  groups = groups.filter((g) => String(g.id) !== String(activeGroupId));
+  VC.store.set('groups', groups);
+  location.href = 'group.html';
+});
 
 initChat();
 </script>
+
 </body>
 </html>

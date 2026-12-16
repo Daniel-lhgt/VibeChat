@@ -1,363 +1,258 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdn.jsdelivr.net/npm/feather-icons"></script>
-    <title>VibeChat | Dashboard</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: var(--bg); color: var(--text); font-family: sans-serif; transition: background 0.3s; }
-        
-        @media (max-width: 500px) { .searchInput.active { width: 60vw; } }
-        @media (max-width: 1024px) { main { max-width: 720px; } }
-        
-        :root { --main: #0d6efd; --bg: #ffffff; --text: #111827; --texts: #0d6efd; --card-bg: #f3f4f6; }
-        .dark { --main: #60a5fa; --bg: #0b1220; --text: #e6eef8; --texts: #cbd5e1; --card-bg: #1e293b; }
-        
-        header { top: 0; left: 0; height: 60px; position: fixed; width: 100%; display: flex; padding: 0 15px; align-items: center; justify-content: space-between; z-index: 1000; background: var(--bg); border-bottom: 1px solid rgba(0,0,0,0.05); }
-        .menu { color: var(--main); cursor: pointer; }
-        .menuBar { display: flex; position: relative; align-items: center; }
-        .menuCnt { display: none; background: var(--main); border-radius: 10px; top: 50px; left: 0; position: absolute; z-index: 999; padding: 15px; width: 200px; color: #fff; }
-        .menuCnt.display { display: block; }
-        .menuCnt a { display: block; color: #fff; text-decoration: none; margin-bottom: 10px; font-size: 1.1em; }
-        
-        h3 { font-weight: 900; color: var(--texts); font-size: 1.5em; }
-        .icons { display: flex; align-items: center; }
-        .icons button { background: transparent; cursor: pointer; border: none; }
-        .feather-icon { color: var(--main); border: 1px var(--main) solid; padding: 5px; border-radius: 10px; margin-left: 5px; width: 32px; height: 32px; }
-        
-        .search-container { display: flex; align-items: center; position: relative; }
-        .searchInput { background: var(--card-bg); border-radius: 10px; width: 0; border: none; transition: 0.3s ease; color: var(--text); opacity: 0; }
-        .searchInput.active { width: min(200px, 40vw); margin-right: 10px; padding: 8px 12px; opacity: 1; }
-        
-        .notificationCnt { display: none; background: var(--main); border-radius: 10px; top: 55px; right: 0; position: absolute; padding: 15px; width: 200px; color: #fff; z-index: 2000; }
-        .notificationCnt.show { display: block; }
-        
-        .profile { height: 40px; width: 40px; background: #eee; border: 2px var(--main) solid; border-radius: 10px; margin-left: 10px; cursor: pointer; background-size: cover; background-position: center; }
-
-        /* Story Styles (Facebook Style) */
-        .story-section { display: flex; gap: 10px; overflow-x: auto; padding: 10px 0; margin-top: 10px; scrollbar-width: none; }
-        .story-section::-webkit-scrollbar { display: none; }
-        .story-card { min-width: 100px; height: 160px; border-radius: 12px; position: relative; overflow: hidden; background: #333; cursor: pointer; flex-shrink: 0; }
-        .story-card img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
-        .story-thumb { position: absolute; top: 8px; left: 8px; width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--main); background-size: cover; z-index: 2; }
-        .story-name { position: absolute; bottom: 8px; left: 8px; color: white; font-size: 0.75em; font-weight: bold; z-index: 2; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
-
-        main { padding-top: 70px; padding-bottom: 90px; margin: 0 auto; max-width: 600px; width: 100%; padding-left: 15px; padding-right: 15px; }
-        .section1 { padding: 12px; background: var(--card-bg); border-radius: 15px; display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-        .section1 input { flex: 1; padding: 10px 15px; border-radius: 20px; border: 1px solid #ddd; background: var(--bg); color: var(--text); outline: none; }
-        .plus { color: var(--main); cursor: pointer; }
-
-        .ctn { margin-bottom: 20px; }
-        .mainContainer { position: relative; }
-        .container { border: 1px solid rgba(0,0,0,0.1); border-radius: 25px; overflow: hidden; width: 100%; height: 500px; position: relative; background: #000; }
-        .container img { width: 100%; height: 100%; object-fit: cover; }
-        
-        .PSTstats { display: flex; align-items: center; padding: 8px 12px; position: absolute; top: 15px; left: 15px; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(5px); border-radius: 20px; z-index: 5; border: 1px solid rgba(255,255,255,0.3); }
-        .PSTprofile { height: 32px; width: 32px; border-radius: 50%; border: 2px solid white; background-size: cover; background-position: center; background-color: #ddd; }
-        .userName { margin-left: 8px; font-size: 0.9em; font-weight: 700; color: #fff; }
-        .timeStamp { margin-left: 8px; font-size: 0.7em; color: #ddd; }
-
-        .reactions { display: flex; position: absolute; bottom: 20px; right: 20px; gap: 10px; z-index: 5; }
-        .react { background: rgba(255,255,255,0.25); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.3); padding: 10px 15px; border-radius: 15px; display: flex; align-items: center; gap: 8px; cursor: pointer; color: white; transition: 0.2s; }
-        .react.active { background: rgba(255, 0, 0, 0.4); }
-        .react.active svg { fill: #ff4757; stroke: #ff4757; }
-        
-        .post-caption { position: absolute; bottom: 80px; left: 20px; right: 20px; color: white; z-index: 4; text-shadow: 0 2px 4px rgba(0,0,0,0.5); font-size: 0.95em; white-space: normal; word-wrap: break-word; line-height: 1.4; max-height: 30%; overflow-y: auto; }
-
-        footer { position: fixed; bottom: 0; width: 100%; z-index: 1000; }
-        nav { background: var(--bg); width: 100%; height: 70px; display: flex; border-top: 1px solid rgba(0,0,0,0.05); }
-        .navbar { display: flex; align-items: center; justify-content: space-around; width: 100%; }
-        .navBtn { padding: 10px; background: transparent; border: none; color: var(--texts); cursor: pointer; position: relative; }
-        .navBtn.active span { height: 3px; width: 20px; background: var(--main); position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); border-radius: 2px; }
-        .addBtn { position: relative; top: -25px; background: var(--main); width: 55px; height: 55px; border: none; border-radius: 50%; cursor: pointer; color: #fff; box-shadow: 0 4px 15px rgba(13, 110, 253, 0.4); display: flex; align-items: center; justify-content: center; }
-
-        /* Modal */
-        #commentModal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:3000; padding: 20px; align-items: center; justify-content: center; }
-        .modal-content { background:var(--bg); padding:20px; width:100%; max-width:400px; border-radius:20px; position: relative; color: var(--text); }
-        .modal-content h4 { color: var(--text); }
-        .comment-item { padding:8px 0; border-bottom:1px solid var(--card-bg); font-size:0.85em; }
-        .comment-input { flex:1; padding:10px; border-radius:10px; border:1px solid var(--card-bg); background: var(--card-bg); color: var(--text); outline: none; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VibeChat | Home</title>
+<script>document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark');</script>
+<link rel="stylesheet" href="assets/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/feather-icons"></script>
+<script src="assets/app.js"></script>
 </head>
+
 <body>
-    <header>
-        <div class="menuBar">
-            <i data-feather="menu" class="menu" id="menu"></i>
-            <div class="menuCnt" id="menuCnt">
-                <a href="pages/about.html">About</a>
-                <a href="pages/contact.html">Contact</a>
-                <a href="pages/privacy.html">Privacy Policy</a>
-                <a href="pages/terms.html">Terms</a>
-                <a href="pages/FAQ.html">FAQ</a>
-            </div>
-        </div>
-        <h3>VibeChat</h3>
-        <div class="icons">
-            <div class="search-container">
-                <input type="search" id="searchInput" class="searchInput" placeholder="Search...">
-                <button id="search"><i data-feather="search" class="feather-icon"></i></button>
-            </div>
-            <button id="modeToggle"><i data-feather="moon" class="feather-icon"></i></button>
-            <div class="notification-Bar">
-                <button id="notification"><i data-feather="bell" class="feather-icon"></i></button>
-                <div id="notificationCnt" class="notificationCnt">
-                    <p>No Notifications</p>
-                </div>
-            </div>
-            <div id="headerProfile" class="profile"></div>
-        </div>
-    </header>
+<div id="headerRoot"></div>
 
-    <main>
-        <div class="main">
-            <section class="section1">
-                <input id="createPST" type="text" placeholder="Create a post">
-                <i data-feather="plus-circle" class="plus" id="addPostBtn"></i>
-            </section>
+<main class="container">
+  <!-- Stories -->
+  <section class="stories" id="storyList" aria-label="Stories"></section>
 
-            <!-- 1. Stories Section -->
-            <div class="story-section" id="storyList">
-                <div class="story-card" style="background: var(--card-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px dashed var(--main);">
-                    <div style="background: var(--main); border-radius: 50%; padding: 5px; margin-bottom: 5px;"><i data-feather="plus" style="color: white; width: 20px;"></i></div>
-                    <span style="font-size: 0.7em; font-weight: bold; color: var(--main)">Add Story</span>
-                </div>
-                <!-- Mock Stories -->
-                <div class="story-card">
-                    <div class="story-thumb" style="background-image: url('https://i.pravatar.cc/150?u=1')"></div>
-                    <img src="https://picsum.photos/200/300?random=1">
-                    <span class="story-name">Sarah J.</span>
-                </div>
-                <div class="story-card">
-                    <div class="story-thumb" style="background-image: url('https://i.pravatar.cc/150?u=2')"></div>
-                    <img src="https://picsum.photos/200/300?random=2">
-                    <span class="story-name">Mike Ross</span>
-                </div>
-                <div class="story-card">
-                    <div class="story-thumb" style="background-image: url('https://i.pravatar.cc/150?u=3')"></div>
-                    <img src="https://picsum.photos/200/300?random=3">
-                    <span class="story-name">Anna Smith</span>
-                </div>
-                <div class="story-card">
-                    <div class="story-thumb" style="background-image: url('https://i.pravatar.cc/150?u=4')"></div>
-                    <img src="https://picsum.photos/200/300?random=4">
-                    <span class="story-name">John Doe</span>
-                </div>
-            </div>
+  <!-- Composer -->
+  <section class="card composer">
+    <div class="avatar avatar-md composer-avatar" id="composerAvatar" aria-hidden="true"></div>
+    <button class="composer-input" id="openComposer">Share something with your friends…</button>
+    <button class="icon-btn" id="composerPhoto" aria-label="Add a photo"><i data-feather="image"></i></button>
+  </section>
 
-            <section class="section2">
-                <div id="feed"></div>
-            </section>
-        </div>
-    </main>
+  <!-- Feed -->
+  <section id="feed" aria-label="Feed" aria-live="polite"></section>
+</main>
 
-    <div id="commentModal">
-        <div class="modal-content">
-            <h4>Comments</h4>
-            <div id="commentList" style="max-height:200px; overflow:auto; margin:15px 0; border-top: 1px solid var(--card-bg);"></div>
-            <div style="display:flex; gap: 8px;">
-                <input id="commentInput" class="comment-input" placeholder="Write a comment...">
-                <button id="postComment" style="background:var(--main); color:white; border:none; padding:0 15px; border-radius:10px; cursor:pointer;">Send</button>
-            </div>
-            <button onclick="closeComments()" style="width:100%; margin-top:10px; border:none; background:none; color:var(--main); cursor:pointer;">Close</button>
-        </div>
+<!-- Comments modal -->
+<div class="modal" id="commentModal" role="dialog" aria-modal="true" aria-labelledby="commentTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="commentTitle">Comments</h3>
+      <button class="icon-btn" id="closeComments" aria-label="Close"><i data-feather="x"></i></button>
     </div>
+    <div id="commentList"></div>
+    <div class="comment-composer">
+      <input id="commentInput" placeholder="Write a comment…" aria-label="Write a comment">
+      <button class="btn btn-primary btn-sm" id="postComment">Send</button>
+    </div>
+  </div>
+</div>
 
-    <footer>
-        <nav>
-            <div class="navbar">
-                <button id="home" class="navBtn active"><i data-feather="home"></i><span></span></button>
-                <button id="chats" class="navBtn"><i data-feather="message-circle"></i></button>
-                <button id="add" class="addBtn"><i data-feather="plus"></i></button>
-                <button id="group" class="navBtn"><i data-feather="users"></i></button>
-                <button id="footerProfile" class="navBtn"><i data-feather="user"></i></button>
-            </div>
-        </nav>
-    </footer>
+<div id="navRoot"></div>
 
-    <script>
-        // Initialization
-        feather.replace();
-        const $ = id => document.getElementById(id);
-        const storage = {
-            get: (key) => JSON.parse(localStorage.getItem(key)) || [],
-            set: (key, val) => localStorage.setItem(key, JSON.stringify(val))
-        };
+<script>
+feather.replace();
 
-        // UI Toggles
-        $('search').onclick = () => $('searchInput').classList.toggle('active');
-        $('notification').onclick = () => $('notificationCnt').classList.toggle('show');
-        $('menu').onclick = () => $('menuCnt').classList.toggle('display');
+const $ = (id) => document.getElementById(id);
 
-        // Close dropdowns on outside click
-        window.onclick = (e) => {
-            if (!e.target.closest('.search-container')) $('searchInput').classList.remove('active');
-            if (!e.target.closest('.notification-Bar')) $('notificationCnt').classList.remove('show');
-            if (!e.target.closest('.menuBar')) $('menuCnt').classList.remove('display');
-        };
+VC.mountShell({
+  active: 'home',
+  search: true,
+  searchPlaceholder: 'Search posts…',
+  notifications: 'You\u2019re all caught up ✨'
+});
 
-        // Dark Mode
-        const modeToggle = $("modeToggle");
-        const setTheme = (isDark) => {
-            document.body.classList.toggle("dark", isDark);
-            modeToggle.innerHTML = isDark ? '<i data-feather="sun" class="feather-icon"></i>' : '<i data-feather="moon" class="feather-icon"></i>';
-            feather.replace();
-        };
-        setTheme(localStorage.getItem("theme") === "dark");
-        modeToggle.onclick = () => {
-            const isDark = !document.body.classList.contains("dark");
-            localStorage.setItem("theme", isDark ? "dark" : "light");
-            setTheme(isDark);
-        };
+VC.ensureSeedPosts();
 
-        // Profile UI
-        const myProfileImg = localStorage.getItem("profileImg") || "https://i.pravatar.cc/150?u=me";
-        $('headerProfile').style.backgroundImage = `url(${myProfileImg})`;
+/* ---------- Data ---------- */
 
-        // --- Post Logic ---
-        let allPosts = storage.get("posts");
-        let visiblePosts = allPosts;
+let allPosts = VC.store.get('posts', []).map((p) => ({
+  id: p.id || Date.now() + Math.random(),
+  author: p.author || 'User',
+  profileImg: p.profileImg || 'https://i.pravatar.cc/150?u=' + encodeURIComponent(p.author || 'user'),
+  text: p.text || '',
+  image: p.image || '',
+  likes: p.likes || 0,
+  liked: !!p.liked,
+  comments: p.comments || [],
+  time: p.time || Date.now()
+}));
 
-        // Normalize posts to ensure structure exists
-        allPosts = allPosts.map(p => ({
-            id: p.id || Date.now() + Math.random(),
-            author: p.author || "User",
-            profileImg: p.profileImg || `https://i.pravatar.cc/150?u=${p.author}`,
-            text: p.text || "",
-            image: p.image || `https://picsum.photos/400/600?random=${p.id}`,
-            likes: p.likes || 0,
-            liked: p.liked || false,
-            comments: p.comments || [],
-            time: p.time || Date.now()
-        }));
-        visiblePosts = allPosts;
+let visiblePosts = allPosts;
 
-        function timeAgo(time) {
-            const diff = Math.floor((Date.now() - time) / 1000);
-            if (diff < 60) return "Just now";
-            if (diff < 3600) return Math.floor(diff/60) + "m ago";
-            if (diff < 86400) return Math.floor(diff/3600) + "h ago";
-            return Math.floor(diff/86400) + "d ago";
-        }
+function persist() {
+  VC.store.set('posts', allPosts);
+}
 
-        function escapeHtml(s) {
-            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        }
+/* ---------- Stories ---------- */
 
-        function renderFeed() {
-            const feed = $('feed');
-            const posts = visiblePosts;
-            if (posts.length === 0) {
-                feed.innerHTML = '<p style="text-align:center; padding:20px;">No posts yet. Be the first to post!</p>';
-                return;
-            }
+const STORY_USERS = [
+  { name: 'Sarah J.', img: 'https://i.pravatar.cc/150?u=1', bg: 'https://picsum.photos/seed/vibe1/300/500' },
+  { name: 'Mike Ross', img: 'https://i.pravatar.cc/150?u=2', bg: 'https://picsum.photos/seed/vibe2/300/500' },
+  { name: 'Anna Smith', img: 'https://i.pravatar.cc/150?u=3', bg: 'https://picsum.photos/seed/vibe3/300/500' },
+  { name: 'John Doe', img: 'https://i.pravatar.cc/150?u=4', bg: 'https://picsum.photos/seed/vibe4/300/500' }
+];
 
-            feed.innerHTML = posts.map(post => `
-                <div class="ctn">
-                    <div class="mainContainer">
-                        <div class="container">
-                            <!-- 2. Profile and Info -->
-                            <div class="PSTstats">
-                                <div class="PSTprofile" style="background-image: url('${post.profileImg}')"></div>
-                                <h5 class="userName">${escapeHtml(post.author)}</h5>
-                                <p class="timeStamp">${timeAgo(post.time)}</p>
-                            </div>
-                            
-                            <img src="${post.image}" alt="Post content">
-                            
-                            ${post.text ? `<div class="post-caption">${escapeHtml(post.text)}</div>` : ''}
-                        </div>
+function renderStories() {
+  $('storyList').innerHTML =
+    '<div class="story-card story-add" id="addStory"><span class="plus-ring"><i data-feather="plus"></i></span><span>Add story</span></div>' +
+    STORY_USERS.map((s) =>
+      '<div class="story-card" role="img" aria-label="Story by ' + VC.esc(s.name) + '">' +
+        '<div class="story-ring" style="background-image:url(' + s.img + ')"></div>' +
+        '<img src="' + s.bg + '" alt="">' +
+        '<span class="story-name">' + VC.esc(s.name) + '</span>' +
+      '</div>'
+    ).join('');
+  feather.replace();
+  $('addStory').addEventListener('click', () => { location.href = 'add.html'; });
+}
 
-                        <!-- 3. Reaction Buttons -->
-                        <div class="reactions" data-id="${post.id}">
-                            <button class="react like-btn ${post.liked ? 'active' : ''}">
-                                <i data-feather="heart"></i>
-                                <span>${post.likes}</span>
-                            </button>
-                            <button class="react comment-btn">
-                                <i data-feather="message-circle"></i>
-                                <span>${post.comments.length}</span>
-                            </button>
-                            <button class="react share-btn">
-                                <i data-feather="share-2"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-            feather.replace();
-        }
+/* ---------- Composer ---------- */
 
-        // 3. Fix Reaction Buttons
-        $('feed').addEventListener('click', (e) => {
-            const btn = e.target.closest('.react');
-            if (!btn) return;
+const me = VC.currentUser();
+if (me.img) {
+  $('composerAvatar').style.backgroundImage = 'url("' + me.img.replace(/"/g, '%22') + '")';
+  $('composerAvatar').textContent = '';
+} else {
+  $('composerAvatar').textContent = VC.initials(me.name);
+}
+$('openComposer').addEventListener('click', () => { location.href = 'add.html'; });
+$('composerPhoto').addEventListener('click', () => { location.href = 'add.html'; });
 
-            const id = btn.closest('.reactions').dataset.id;
-            const post = allPosts.find(p => p.id == id);
-            if (!post) return;
+/* ---------- Feed ---------- */
 
-            if (btn.classList.contains('like-btn')) {
-                post.liked = !post.liked;
-                post.likes += post.liked ? 1 : -1;
-                storage.set("posts", allPosts);
-                renderFeed();
-            } else if (btn.classList.contains('comment-btn')) {
-                openComments(id);
-            } else if (btn.classList.contains('share-btn')) {
-                alert("Link copied to clipboard!");
-            }
-        });
+function avatarHtml(post, cls) {
+  if (post.profileImg) {
+    return '<div class="avatar ' + cls + '" style="background-image:url(\'' + post.profileImg.replace(/'/g, '%27') + '\')"></div>';
+  }
+  return '<div class="avatar ' + cls + '">' + VC.esc(VC.initials(post.author)) + '</div>';
+}
 
-        // Comment Logic
-        let activePostId = null;
-        function openComments(id) {
-            activePostId = id;
-            const post = allPosts.find(p => p.id == id);
-            $('commentList').innerHTML = post.comments.map(c => `
-                <div class="comment-item">
-                    <strong>User:</strong> ${escapeHtml(c)}
-                </div>
-            `).join('') || '<p style="font-size:0.8em; color:#999; padding:10px 0;">No comments yet.</p>';
-            $('commentModal').style.display = 'flex';
-        }
+function renderFeed() {
+  const feed = $('feed');
+  if (!visiblePosts.length) {
+    feed.innerHTML =
+      '<div class="card empty-state">' +
+        '<div class="empty-icon"><i data-feather="camera"></i></div>' +
+        '<h4>No posts yet</h4>' +
+        '<p>Be the first to share something with your friends.</p>' +
+        '<button class="btn btn-primary" onclick="location.href=\'add.html\'"><i data-feather="plus"></i>Create a post</button>' +
+      '</div>';
+    feather.replace();
+    return;
+  }
 
-        $('postComment').onclick = () => {
-            const val = $('commentInput').value.trim();
-            if (!val || !activePostId) return;
-            const post = allPosts.find(p => p.id == activePostId);
-            post.comments.push(val);
-            storage.set("posts", allPosts);
-            $('commentInput').value = '';
-            openComments(activePostId);
-            renderFeed();
-        };
+  feed.innerHTML = visiblePosts.map((post) =>
+    '<article class="card post-card" data-id="' + post.id + '">' +
+      '<div class="post-head">' +
+        avatarHtml(post, '') +
+        '<div class="post-meta">' +
+          '<p class="post-author">' + VC.esc(post.author) + '</p>' +
+          '<p class="post-time">' + VC.timeAgo(post.time) + '</p>' +
+        '</div>' +
+      '</div>' +
+      (post.image ? '<div class="post-media"><img src="' + post.image.replace(/"/g, '%22') + '" alt="Post image" loading="lazy"></div>' : '') +
+      (post.text ? '<p class="post-text">' + VC.esc(post.text) + '</p>' : '') +
+      '<div class="post-stats">' +
+        '<span>' + post.likes + (post.likes === 1 ? ' like' : ' likes') + '</span>' +
+        '<span>' + post.comments.length + (post.comments.length === 1 ? ' comment' : ' comments') + '</span>' +
+      '</div>' +
+      '<div class="post-actions">' +
+        '<button class="post-action like-btn' + (post.liked ? ' liked' : '') + '"><i data-feather="heart"></i>Like</button>' +
+        '<button class="post-action comment-btn"><i data-feather="message-circle"></i>Comment</button>' +
+        '<button class="post-action share-btn"><i data-feather="share-2"></i>Share</button>' +
+      '</div>' +
+    '</article>'
+  ).join('');
+  feather.replace();
+}
 
-        window.closeComments = () => {
-            $('commentModal').style.display = 'none';
-        };
+$('feed').addEventListener('click', (e) => {
+  const btn = e.target.closest('.post-action');
+  if (!btn) return;
+  const card = btn.closest('.post-card');
+  const post = allPosts.find((p) => String(p.id) === card.dataset.id);
+  if (!post) return;
 
-        // Navigation
-        $('addPostBtn').onclick = () => { window.location.href = "add.html"; };
-        $('add').onclick = () => { window.location.href = "add.html"; };
-        $('home').onclick = () => { window.location.href = "dashboard.html"; };
-        $('footerProfile').onclick = () => { window.location.href = "profile.html"; };
-        $('headerProfile').onclick = () => { window.location.href = "profile.html"; };
-        $('chats').onclick = () => { window.location.href = "chats.html"; };
-        $('group').onclick = () => { window.location.href = "group.html"; };
+  if (btn.classList.contains('like-btn')) {
+    post.liked = !post.liked;
+    post.likes += post.liked ? 1 : -1;
+    persist();
+    renderFeed();
+  } else if (btn.classList.contains('comment-btn')) {
+    openComments(post.id);
+  } else if (btn.classList.contains('share-btn')) {
+    VC.copyText(location.href).then((ok) => {
+      VC.toast(ok ? 'Post link copied to clipboard' : 'Couldn\u2019t copy the link', ok ? 'success' : 'error');
+    });
+  }
+});
 
-        // Search
-        $('searchInput').oninput = (e) => {
-            const q = e.target.value.toLowerCase();
-            visiblePosts = allPosts.filter(p =>
-                p.text.toLowerCase().includes(q) || p.author.toLowerCase().includes(q)
-            );
-            renderFeed();
-        };
+/* ---------- Comments ---------- */
 
-        // Initial Load
-        renderFeed();
-    </script>
+let activePostId = null;
+
+function openComments(id) {
+  activePostId = id;
+  const post = allPosts.find((p) => String(p.id) === String(id));
+  if (!post) return;
+
+  $('commentList').innerHTML = post.comments.length
+    ? post.comments.map((c) =>
+        '<div class="comment-row">' +
+          '<div class="avatar avatar-circle">' + VC.esc(VC.initials(me.name)) + '</div>' +
+          '<div class="comment-body">' +
+            '<p class="comment-author">' + VC.esc(me.name) + '</p>' +
+            '<p class="comment-text">' + VC.esc(c) + '</p>' +
+          '</div>' +
+        '</div>'
+      ).join('')
+    : '<div class="empty-state" style="padding:24px;"><p>No comments yet. Start the conversation.</p></div>';
+
+  $('commentModal').classList.add('open');
+  $('commentInput').focus();
+}
+
+function closeCommentModal() {
+  $('commentModal').classList.remove('open');
+  activePostId = null;
+}
+
+$('closeComments').addEventListener('click', closeCommentModal);
+$('commentModal').addEventListener('click', (e) => {
+  if (e.target === $('commentModal')) closeCommentModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeCommentModal();
+});
+
+function submitComment() {
+  const value = $('commentInput').value.trim();
+  if (!value || !activePostId) return;
+  const post = allPosts.find((p) => String(p.id) === String(activePostId));
+  if (!post) return;
+  post.comments.push(value);
+  persist();
+  $('commentInput').value = '';
+  openComments(activePostId);
+  renderFeed();
+}
+
+$('postComment').addEventListener('click', submitComment);
+$('commentInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') submitComment();
+});
+
+/* ---------- Search ---------- */
+
+$('globalSearch').addEventListener('input', (e) => {
+  const q = e.target.value.trim().toLowerCase();
+  visiblePosts = q
+    ? allPosts.filter((p) => p.text.toLowerCase().includes(q) || p.author.toLowerCase().includes(q))
+    : allPosts;
+  renderFeed();
+});
+
+/* ---------- Init ---------- */
+
+renderStories();
+renderFeed();
+</script>
+
 </body>
 </html>

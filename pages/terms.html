@@ -1,78 +1,72 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdn.jsdelivr.net/npm/feather-icons"></script>
-  
-    <title>VibeChat | About</title>
-  <style>
-  *{margin: 0; padding: 0;}
-body{background: var(--bg);}
-@media (max-width: 500px){.searchInput.active{width: 60vw;}}
-:root{ --main: #0d6efd; --bg: #ffffff; --text: #111827; --texts: #0d6efd;}
-.dark{ --main: #60a5fa; --bg: #0b1220; --text: #e6eef8; --texts: #cbd5e1;}
-header{ position: fixed; width: 100%; display: flex; padding: 10px; align-items: center; justify-content: space-between; z-index: 1000;}
-header p{color: var(--main); font-size: 1.3em; cursor: pointer;}
-.menu{color: var(--main); cursor: pointer; margin-right: 20px}
-.menuBar{display: flex; position: relative; align-items: center; overflow: visible; transition: 0.15s ease;}
-.menuCnt{display: none; background: var(--main); border-radius: 10px; top: 50px; right: -90px; position: absolute; z-index: 999; overflow: hidden; padding: 15px 25px; width: auto; color: var(--text); transition: 0.15s ease; font-size: 1.2em;}
-#modeToggle{display: none;}
-a{text-decoration: none; color: var(--text);}
-.menuCnt.display{display: block; opacity: 1; transform: translateY(-20px); line-height: 26px;}
-h3{font-family: sans-serif; font-weight: 900; color: var(--texts); font-size: 1.3em; text-align: center;}
-/* End of Header and Footer Style */
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VibeChat | Terms of Use</title>
+<script>document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark');</script>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/feather-icons"></script>
+<script src="../assets/app.js"></script>
+</head>
 
+<body>
+<header class="doc-header">
+  <button class="back-btn" onclick="location.href='../dashboard.html'" aria-label="Back to app"><i data-feather="arrow-left"></i></button>
+  <span class="brand"><span class="brand-mark"><i data-feather="message-circle"></i></span>VibeChat</span>
+  <div class="header-anchor" style="margin-left:auto;">
+    <button class="icon-btn" id="menuBtn" aria-label="Menu"><i data-feather="menu"></i></button>
+    <div class="dropdown align-right" id="menuDropdown">
+      <a href="about.html"><i data-feather="chevron-right"></i>About</a>
+      <a href="contact.html"><i data-feather="chevron-right"></i>Contact</a>
+      <a href="privacy.html"><i data-feather="chevron-right"></i>Privacy Policy</a>
+      <a href="terms.html"><i data-feather="chevron-right"></i>Terms</a>
+      <a href="FAQ.html"><i data-feather="chevron-right"></i>FAQ</a>
+    </div>
+  </div>
+</header>
 
-  </style>
-    </head>
-    <body>
-    <header>
-      <p id="backArrow">&#8592</p>
-              <h3>Terms and Conditions</h3>
-        <!-- Menu Bar -->
-        <div class="menuBar">
-           <i data-feather="menu" class="menu" id="menu"></i>
-            <div class="menuCnt" id="menuCnt" tabindex="0">
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="terms.html">Terms</a>
-            <a href="FAQ.html">FAQ</a>
-            </div>
-      </div>
-        </header>
-        
-        
-        <footer>
-         </footer>
+<main class="doc-main">
+  <h1 class="doc-title">Terms of Use</h1>
+  <p class="doc-updated">Last updated: December 2026</p>
+
+  <div class="doc-section">
+    <h2>1. Acceptance</h2>
+    <p>By using VibeChat you agree to these terms. If you don't agree, please don't use the app.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2>2. Fair use</h2>
+    <ul>
+      <li>Don't use VibeChat to harass, threaten, or impersonate anyone.</li>
+      <li>Don't post illegal content or content you don't have the rights to share.</li>
+      <li>Don't attempt to break, overload, or reverse-engineer the app into other services.</li>
+    </ul>
+  </div>
+
+  <div class="doc-section">
+    <h2>3. Your content</h2>
+    <p>You own what you create. Because this version stores content only on your device, you are solely responsible for backing it up — clearing browser data will delete it permanently.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2>4. Availability</h2>
+    <p>VibeChat is provided "as is", without warranties of any kind. Features may change or be removed as the product evolves.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2>5. Liability</h2>
+    <p>To the maximum extent permitted by law, we are not liable for any loss of data, profits, or other damages arising from your use of the app.</p>
+  </div>
+
+  <div class="doc-section">
+    <p>Questions about these terms? <a href="contact.html">Contact us</a>.</p>
+  </div>
+</main>
+
 <script>
-          feather.replace();
-
-    const $ = id => document.getElementById(id)
-  /* Auto-sync theme with dashboard */
-if (localStorage.getItem("theme") === "dark") {
-  document.body.classList.add("dark");
-}
-    const menu = $("menu")
-    const menuCnt = $("menuCnt");
-    if (menu && menuCnt) {
-      menu.addEventListener('click', () =>{
-         menuCnt.classList.toggle('display');
-         if(menuCnt.classList.contains('display')){
-             menuCnt.focus();
-         }
-      });
-    }
-
-    const backArrow = $("backArrow");
-    if (backArrow) backArrow.addEventListener("click", () => history.back());
-
-document.addEventListener("click", (e) => {
-    if(!menu.contains(e.target) && !menuCnt.contains(e.target)){
-        menuCnt.classList.remove("display");
-    }
-});
-      </script>   
-    </body>
+feather.replace();
+VC.bindDropdown(document.getElementById('menuBtn'), document.getElementById('menuDropdown'));
+</script>
+</body>
 </html>
