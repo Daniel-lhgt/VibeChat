@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons"></script>
+  <link rel="stylesheet" href="style.css">
+    <title>VibeChat | About</title>
+  <style>
+  *{margin: 0; padding: 0;}
+body{background: var(--bg);}
+@media (max-width: 500px){.searchInput.active{width: 60vw;}}
+:root{ --main: #0d6efd; --bg: #ffffff; --text: #111827; --texts: #0d6efd;}
+.dark{ --main: #60a5fa; --bg: #0b1220; --text: #e6eef8; --texts: #cbd5e1;}
+header{ position: fixed; width: 100%; display: flex; padding: 10px; align-items: center; justify-content: space-between; z-index: 1000;}
+header p{color: var(--main); font-size: 1.3em; cursor: pointer;}
+.menu{color: var(--main); cursor: pointer; margin-right: 20px}
+.menuBar{display: flex; position: relative; align-items: center; overflow: visible; transition: 0.15s ease;}
+.menuCnt{display: none; background: var(--main); border-radius: 10px; top: 50px; right: -90px; position: absolute; z-index: 999; overflow: hidden; padding: 15px 25px; width: auto; color: var(--text); transition: 0.15s ease; font-size: 1.2em;}
+#modeToggle{display: none;}
+a{text-decoration: none; color: var(--text);}
+.menuCnt.display{display: block; opacity: 1; transform: translateY(-20px); line-height: 26px;}
+h3{font-family: sans-serif; font-weight: 900; color: var(--texts); font-size: 1.3em; text-align: center;}
+/* End of Header and Footer Style */
+
+
+  </style>
+    </head>
+    <body>
+    <header>
+      <p id="backArrow">&#8592</p>
+              <h3>About</h3>
+        <!-- Menu Bar -->
+        <div class="menuBar">
+           <i data-feather="menu" class="menu" id="menu"></i>
+            <div class="menuCnt" id="menuCnt" tabindex="0">
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms</a>
+            <a href="FAQ.html">FAQ</a>
+            </div>
+      </div>
+        </header>
+        
+        
+        <footer>
+         </footer>
+<script>
+          feather.replace();
+
+    const $ = id => document.getElementById(id)
+  /* Auto-sync theme with dashboard */
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark");
+}
+    const menu = $("menu")
+    const menuCnt = $("menuCnt");
+    if (menu && menuCnt) {
+      menu.addEventListener('click', () =>{
+         menuCnt.classList.toggle('display');
+         if(menuCnt.classList.contains('display')){
+             menuCnt.focus();
+         }
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+    if(!menu.contains(e.target) && !menuCnt.contains(e.target)){
+        menuCnt.classList.remove("display");
+    }
+});
+      </script>   
+    </body>
+</html>

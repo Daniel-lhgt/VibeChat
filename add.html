@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/feather-icons"></script>
+  <title>VibeChat | Create</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--text); transition: background 0.3s; font-family: sans-serif; }
+    
+    :root { --main: #0d6efd; --bg: #ffffff; --text: #111827; --texts: #0d6efd; --card-hover: #f3f4f6; --border: rgba(0,0,0,0.05); }
+    .dark { --main: #60a5fa; --bg: #0b1220; --text: #e6eef8; --texts: #cbd5e1; --card-hover: #1e293b; --border: rgba(255,255,255,0.05); }
+
+    header { top: 0; left: 0; height: 60px; position: fixed; width: 100%; display: flex; padding: 0 15px; align-items: center; justify-content: space-between; z-index: 1000; background: var(--bg); border-bottom: 1px solid var(--border); }
+    h3 { font-family: sans-serif; font-weight: 900; color: var(--texts); font-size: 1.3em; }
+    
+    .menu { color: var(--main); cursor: pointer; }
+    .menuBar { display: flex; position: relative; align-items: center; }
+    .menuCnt { display: none; background: var(--main); border-radius: 10px; top: 50px; left: 0; position: absolute; z-index: 999; padding: 15px; width: 200px; color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .menuCnt.display { display: block; }
+    .menuCnt a { display: block; color: #fff; text-decoration: none; margin-bottom: 10px; font-size: 1em; }
+
+    .icons { display: flex; align-items: center; }
+    .icons button { background: transparent; cursor: pointer; border: none; }
+    .feather-icon { color: var(--main); border: 1px var(--main) solid; padding: 5px; border-radius: 10px; margin-left: 5px; width: 32px; height: 32px; }
+
+    .search-container { display: flex; position: relative; align-items: center; }
+    .searchInput { background: var(--main); border-radius: 10px; width: 0; border: none; transition: 0.3s ease; color: #fff; opacity: 0; }
+    .searchInput.active { width: min(200px, 45vw); margin-right: 10px; padding: 8px 12px; opacity: 1; }
+
+    .notificationCnt { display: none; background: var(--main); border-radius: 10px; top: 55px; right: 0; position: absolute; padding: 15px; width: 200px; color: #fff; z-index: 2000; }
+    .notificationCnt.show { display: block; }
+
+    .profile { height: 40px; width: 40px; background: #eee; border: 2px var(--main) solid; border-radius: 10px; margin-left: 10px; cursor: pointer; background-size: cover; background-position: center; }
+
+    main { padding-top: 80px; padding-bottom: 100px; margin: 0 auto; max-width: 600px; width: 100%; padding-left: 15px; padding-right: 15px; }
+    
+    /* Create Page Specific Styles */
+    .create-card { background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 20px; margin-bottom: 25px; box-shadow: 0 4px 20px rgba(0,0,0,0.02); }
+    .instruction { color: var(--texts); font-weight: 700; margin-bottom: 15px; font-size: 1.1em; display: flex; align-items: center; gap: 8px; }
+    
+    textarea, input[type="text"] { width: 100%; border-radius: 12px; border: 2px solid var(--border); background: var(--card-hover); color: var(--text); padding: 15px; font-family: inherit; font-size: 1em; outline: none; transition: 0.2s; }
+    textarea:focus, input[type="text"]:focus { border-color: var(--main); }
+    textarea { height: 120px; resize: none; margin-bottom: 15px; }
+    
+    .upload-zone { border: 2px dashed var(--main); border-radius: 12px; padding: 20px; text-align: center; color: var(--main); cursor: pointer; position: relative; overflow: hidden; margin-bottom: 15px; transition: 0.2s; }
+    .upload-zone:hover { background: rgba(13, 110, 253, 0.05); }
+    .preview-img { width: 100%; max-height: 250px; object-fit: cover; border-radius: 8px; display: none; margin-top: 10px; }
+    
+    .action-btn { background: var(--main); color: #fff; border: none; width: 100%; padding: 15px; border-radius: 12px; font-weight: 700; font-size: 1em; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .action-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    footer { position: fixed; bottom: 0; width: 100%; z-index: 1000; }
+    nav { background: var(--bg); width: 100%; height: 70px; display: flex; border-top: 1px solid var(--border); }
+    .navbar { display: flex; align-items: center; justify-content: space-around; width: 100%; }
+    .navBtn { padding: 10px; background: transparent; border: none; color: var(--texts); cursor: pointer; position: relative; }
+    .addBtn { position: relative; top: -25px; background: var(--main); width: 55px; height: 55px; border: none; border-radius: 50%; cursor: pointer; color: #fff; box-shadow: 0 4px 15px rgba(13, 110, 253, 0.4); display: flex; align-items: center; justify-content: center; }
+    .addBtn span { height: 3px; width: 25px; background: #fff; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); border-radius: 2px; }
+
+    .error-msg { color: #ef4444; font-size: 0.85em; margin-top: -10px; margin-bottom: 10px; display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="menuBar">
+      <i data-feather="menu" class="menu" id="menu"></i>
+      <div class="menuCnt" id="menuCnt">
+        <a href="#">About</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+    </div>
+    <h3>Create</h3>
+    <div class="icons">
+      <div class="search-container">
+        <input type="search" id="searchInput" class="searchInput" placeholder="Search...">
+        <button id="search"><i data-feather="search" class="feather-icon"></i></button>
+      </div>
+      <button id="modeToggle"><i data-feather="moon" class="feather-icon"></i></button>
+      <div class="notification-Bar">
+        <button id="notification"><i data-feather="bell" class="feather-icon"></i></button>
+        <div id="notificationCnt" class="notificationCnt">
+          <p>No new notifications</p>
+        </div>
+      </div>
+      <div id="headerProfile" class="profile"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Post Creation -->
+    <section class="create-card">
+      <p class="instruction"><i data-feather="edit-3"></i> Create Post</p>
+      <textarea id="postText" placeholder="Create a post"></textarea>
+      
+      <div class="upload-zone" onclick="$('postImage').click()">
+        <i data-feather="image"></i>
+        <p>Add an image</p>
+        <img id="postPreview" class="preview-img">
+        <input type="file" id="postImage" accept="image/*" hidden onchange="previewImage(this, 'postPreview')">
+      </div>
+      
+      <button id="publishPost" class="action-btn">
+        <i data-feather="send"></i> Share Post
+      </button>
+    </section>
+
+    <!-- Group Creation -->
+    <section class="create-card">
+      <p class="instruction"><i data-feather="users"></i> Create New Group</p>
+      <input id="groupName" type="text" placeholder="Group Name" style="margin-bottom: 15px;">
+      <p id="groupError" class="error-msg">Please enter a group name</p>
+      
+      <div class="upload-zone" onclick="$('groupProfile').click()">
+        <i data-feather="camera"></i>
+        <p>Group Profile Picture</p>
+        <img id="groupPreview" class="preview-img">
+        <input type="file" id="groupProfile" accept="image/*" hidden onchange="previewImage(this, 'groupPreview')">
+      </div>
+      
+      <button id="publishGroup" class="action-btn">
+        <i data-feather="plus-circle"></i> Create Group
+      </button>
+    </section>
+  </main>
+
+  <footer>
+    <nav>
+      <div class="navbar">
+        <button id="home" class="navBtn"><i data-feather="home"></i></button>
+        <button id="chats" class="navBtn"><i data-feather="message-circle"></i></button>
+        <button id="add" class="addBtn"><i data-feather="plus"></i><span></span></button>
+        <button id="group" class="navBtn"><i data-feather="users"></i></button>
+        <button id="footerProfile" class="navBtn"><i data-feather="user"></i></button>
+      </div>
+    </nav>
+  </footer>
+
+  <script>
+    feather.replace();
+    const $ = id => document.getElementById(id);
+
+    // --- UI Logic ---
+    $('search').onclick = () => $('searchInput').classList.toggle('active');
+    $('notification').onclick = () => $('notificationCnt').classList.toggle('show');
+    $('menu').onclick = () => $('menuCnt').classList.toggle('display');
+
+    const modeToggle = $("modeToggle");
+    const setTheme = (isDark) => {
+      document.body.classList.toggle("dark", isDark);
+      modeToggle.innerHTML = isDark ? '<i data-feather="sun" class="feather-icon"></i>' : '<i data-feather="moon" class="feather-icon"></i>';
+      feather.replace();
+    };
+    setTheme(localStorage.getItem("theme") === "dark");
+    modeToggle.onclick = () => {
+      const isDark = !document.body.classList.contains("dark");
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+      setTheme(isDark);
+    };
+
+    // --- File Handling ---
+    function previewImage(input, previewId) {
+      const preview = $(previewId);
+      const file = input.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          preview.src = e.target.result;
+          preview.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    // --- Create Post ---
+    $('publishPost').onclick = () => {
+      const text = $('postText').value.trim();
+      const file = $('postImage').files[0];
+
+      if (!text && !file) {
+        return; // Optional: Show a message
+      }
+
+      const savePost = (imageData) => {
+        const post = {
+          id: Date.now(),
+          author: "You",
+          authorImg: localStorage.getItem("profileImg") || "",
+          text: text,
+          image: imageData,
+          time: Date.now(),
+          likes: 0,
+          comments: []
+        };
+        const posts = JSON.parse(localStorage.getItem("posts")) || [];
+        posts.unshift(post);
+        localStorage.setItem("posts", JSON.stringify(posts));
+        location.href = "dashboard.html";
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => savePost(reader.result);
+        reader.readAsDataURL(file);
+      } else {
+        savePost(null);
+      }
+    };
+
+    // --- Create Group ---
+    $('publishGroup').onclick = () => {
+      const name = $('groupName').value.trim();
+      const file = $('groupProfile').files[0];
+
+      if (!name) {
+        $('groupError').style.display = 'block';
+        return;
+      }
+      $('groupError').style.display = 'none';
+
+      const saveGroup = (imageData) => {
+        const group = {
+          id: "g" + Date.now(),
+          name: name,
+          image: imageData || "",
+          members: 1,
+          lastMessage: "Group created",
+          time: Date.now()
+        };
+        const groups = JSON.parse(localStorage.getItem("groups")) || [];
+        groups.unshift(group);
+        localStorage.setItem("groups", JSON.stringify(groups));
+        location.href = "group.html";
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => saveGroup(reader.result);
+        reader.readAsDataURL(file);
+      } else {
+        saveGroup(null);
+      }
+    };
+
+    // Navigation & Profile
+    const savedImg = localStorage.getItem("profileImg");
+    if (savedImg) $('headerProfile').style.backgroundImage = `url(${savedImg})`;
+
+    $('home').onclick = () => location.href = "dashboard.html";
+    $('chats').onclick = () => location.href = "chats.html";
+    $('group').onclick = () => location.href = "group.html";
+    $('footerProfile').onclick = () => location.href = "profile.html";
+    $('headerProfile').onclick = () => location.href = "profile.html";
+  </script>
+</body>
+</html>

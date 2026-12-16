@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/feather-icons"></script>
+  <title>VibeChat | Chat</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--text); transition: background 0.3s; font-family: sans-serif; }
+    
+    :root { --main: #0d6efd; --bg: #ffffff; --text: #111827; --texts: #0d6efd; --card-hover: #f3f4f6; }
+    .dark { --main: #60a5fa; --bg: #0b1220; --text: #e6eef8; --texts: #cbd5e1; --card-hover: #1e293b; }
+
+    header { top: 0; left: 0; height: 60px; position: fixed; width: 100%; display: flex; padding: 0 15px; align-items: center; justify-content: space-between; z-index: 1000; background: var(--bg); border-bottom: 1px solid rgba(0,0,0,0.05); }
+    h3 { font-family: sans-serif; font-weight: 900; color: var(--texts); font-size: 1.3em; }
+    
+    .menu { color: var(--main); cursor: pointer; }
+    .menuBar { display: flex; position: relative; align-items: center; }
+    .menuCnt { display: none; background: var(--main); border-radius: 10px; top: 50px; left: 0; position: absolute; z-index: 999; padding: 15px; width: 200px; color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .menuCnt.display { display: block; }
+    .menuCnt a { display: block; color: #fff; text-decoration: none; margin-bottom: 10px; font-size: 1em; }
+
+    .icons { display: flex; align-items: center; }
+    .icons button { background: transparent; cursor: pointer; border: none; }
+    .feather-icon { color: var(--main); border: 1px var(--main) solid; padding: 5px; border-radius: 10px; margin-left: 5px; width: 32px; height: 32px; }
+
+    .search-container { display: flex; position: relative; align-items: center; }
+    .searchInput { background: var(--main); border-radius: 10px; width: 0; border: none; transition: 0.3s ease; color: #fff; opacity: 0; }
+    .searchInput.active { width: min(200px, 45vw); margin-right: 10px; padding: 8px 12px; opacity: 1; }
+    .searchInput::placeholder { color: rgba(255,255,255,0.7); }
+
+    .notificationCnt { display: none; background: var(--main); border-radius: 10px; top: 55px; right: 0; position: absolute; padding: 15px; width: 200px; color: #fff; z-index: 2000; }
+    .notificationCnt.show { display: block; }
+
+    .profile { height: 40px; width: 40px; background: #eee; border: 2px var(--main) solid; border-radius: 10px; margin-left: 10px; cursor: pointer; background-size: cover; background-position: center; }
+
+    main { padding-top: 80px; padding-bottom: 90px; margin: 0 auto; max-width: 600px; width: 100%; padding-left: 15px; padding-right: 15px; }
+    
+    .userCnt { display: flex; align-items: center; gap: 15px; padding: 12px; border-radius: 15px; cursor: pointer; transition: 0.2s; margin-bottom: 5px; border: 1px solid transparent; }
+    .userCnt:hover { background: var(--card-hover); border-color: rgba(0,0,0,0.05); }
+    
+    .userProfile { height: 55px; width: 55px; border-radius: 15px; background: #ddd; background-size: cover; background-position: center; flex-shrink: 0; border: 2px solid var(--main); }
+    
+    .statsChat { flex: 1; min-width: 0; }
+    .userName { color: var(--texts); font-weight: 700; font-size: 1.05em; margin-bottom: 4px; }
+    .userChat { color: #888; font-size: 0.9em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-style: italic; }
+    
+    .statsChat2 { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+    .timeStamp { font-size: 0.75em; color: var(--main); font-weight: 600; }
+    .messages { background: var(--main); color: #fff; font-size: 0.75em; padding: 4px 8px; border-radius: 8px; min-width: 20px; text-align: center; font-weight: bold; }
+    .messages:empty { display: none; }
+
+    footer { position: fixed; bottom: 0; width: 100%; z-index: 1000; }
+    nav { background: var(--bg); width: 100%; height: 70px; display: flex; border-top: 1px solid rgba(0,0,0,0.05); }
+    .navbar { display: flex; align-items: center; justify-content: space-around; width: 100%; }
+    .navBtn { padding: 10px; background: transparent; border: none; color: var(--texts); cursor: pointer; position: relative; }
+    .navBtn.active span { height: 3px; width: 25px; background: var(--main); position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); border-radius: 2px; }
+    .addBtn { position: relative; top: -25px; background: var(--main); width: 55px; height: 55px; border: none; border-radius: 50%; cursor: pointer; color: #fff; box-shadow: 0 4px 15px rgba(13, 110, 253, 0.4); display: flex; align-items: center; justify-content: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="menuBar">
+      <i data-feather="menu" class="menu" id="menu"></i>
+      <div class="menuCnt" id="menuCnt">
+        <a href="profile.html">Settings</a>
+        <a href="#">Archived</a>
+        <a href="pages/priavcy.html">Privacy</a>
+        <a href="#">Help</a>
+      </div>
+    </div>
+    <h3>Chats</h3>
+    <div class="icons">
+      <div class="search-container">
+        <input type="search" id="searchInput" class="searchInput" placeholder="Search friends...">
+        <button id="search"><i data-feather="search" class="feather-icon"></i></button>
+      </div>
+      <button id="modeToggle"><i data-feather="moon" class="feather-icon"></i></button>
+      <div class="notification-Bar">
+        <button id="notification"><i data-feather="bell" class="feather-icon"></i></button>
+        <div id="notificationCnt" class="notificationCnt">
+          <p>No new messages</p>
+        </div>
+      </div>
+      <div id="headerProfile" class="profile"></div>
+    </div>
+  </header>
+
+  <main>
+    <div id="userList">
+      <!-- Real-time users will appear here -->
+    </div>
+  </main>
+
+  <footer>
+    <nav>
+      <div class="navbar">
+        <button id="home" class="navBtn"><i data-feather="home"></i></button>
+        <button id="chats" class="navBtn active"><i data-feather="message-circle"></i><span></span></button>
+        <button id="add" class="addBtn"><i data-feather="plus"></i></button>
+        <button id="group" class="navBtn"><i data-feather="users"></i></button>
+        <button id="footerProfile" class="navBtn"><i data-feather="user"></i></button>
+      </div>
+    </nav>
+  </footer>
+
+  <script>
+    feather.replace();
+    const $ = id => document.getElementById(id);
+
+    // --- UI Logic ---
+    $('search').onclick = () => $('searchInput').classList.toggle('active');
+    $('notification').onclick = () => $('notificationCnt').classList.toggle('show');
+    $('menu').onclick = () => $('menuCnt').classList.toggle('display');
+
+    window.onclick = (e) => {
+      if (!e.target.closest('.search-container')) $('searchInput').classList.remove('active');
+      if (!e.target.closest('.notification-Bar')) $('notificationCnt').classList.remove('show');
+      if (!e.target.closest('.menuBar')) $('menuCnt').classList.remove('display');
+    };
+
+    const modeToggle = $("modeToggle");
+    const setTheme = (isDark) => {
+      document.body.classList.toggle("dark", isDark);
+      modeToggle.innerHTML = isDark ? '<i data-feather="sun" class="feather-icon"></i>' : '<i data-feather="moon" class="feather-icon"></i>';
+      feather.replace();
+    };
+    setTheme(localStorage.getItem("theme") === "dark");
+    modeToggle.onclick = () => {
+      const isDark = !document.body.classList.contains("dark");
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+      setTheme(isDark);
+    };
+
+    // --- Chat & Search Logic ---
+    
+    // 1. Initialize Users (This represents your 'Database')
+    // In a real app, this would come from your signup/profile logic
+    const mockFriends = [
+      { id: "u1", name: "Daniel Chima", image: "https://i.pravatar.cc/150?u=u1", lastMessage: "Let's meet tomorrow!", unread: 2, time: Date.now() - 10000 },
+      { id: "u2", name: "Jane Doe", image: "https://i.pravatar.cc/150?u=u2", lastMessage: "Did you see the post?", unread: 0, time: Date.now() - 500000 },
+      { id: "u3", name: "John Smith", image: "https://i.pravatar.cc/150?u=u3", lastMessage: "Thanks man!", unread: 1, time: Date.now() - 1000000 },
+      { id: "u4", name: "Miriam Alex", image: "https://i.pravatar.cc/150?u=u4", lastMessage: "Sent you the file.", unread: 0, time: Date.now() - 2000000 }
+    ];
+
+    // Ensure users are in localStorage
+    if(!localStorage.getItem("users")) {
+      localStorage.setItem("users", JSON.stringify(mockFriends));
+    }
+
+    function timeAgo(time) {
+      const diff = Math.floor((Date.now() - time) / 1000);
+      if (diff < 60) return "Just now";
+      if (diff < 3600) return Math.floor(diff/60) + "m";
+      if (diff < 86400) return Math.floor(diff/3600) + "h";
+      return Math.floor(diff/86400) + "d";
+    }
+
+    function renderUsers(filter = "") {
+      const users = JSON.parse(localStorage.getItem("users")) || [];
+      const container = $("userList");
+      
+      const filtered = users.filter(u => u.name.toLowerCase().includes(filter.toLowerCase()));
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p style="text-align:center; margin-top:50px; color:#888;">No users found</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(u => `
+        <div class="userCnt" onclick="openChat('${u.id}')">
+          <div class="userProfile" style="background-image:url('${u.image || ''}')"></div>
+          <div class="statsChat">
+            <p class="userName">${u.name}</p>
+            <p class="userChat">${u.lastMessage || "Start a conversation..."}</p>
+          </div>
+          <div class="statsChat2">
+            <p class="timeStamp">${timeAgo(u.time)}</p>
+            <p class="messages">${u.unread > 0 ? u.unread : ''}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // 2. Search Functionality
+    $('searchInput').oninput = (e) => {
+      renderUsers(e.target.value);
+    };
+
+    // 3. AJAX/Real-time Simulation
+    // This simulates receiving a message from a background process or another tab
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'users') {
+        renderUsers($('searchInput').value);
+      }
+    });
+
+    // 4. Open Chat Logic
+    window.openChat = (userId) => {
+      const users = JSON.parse(localStorage.getItem("users"));
+      const user = users.find(u => u.id === userId);
+      
+      // Clear unread count locally when opening
+      user.unread = 0;
+      localStorage.setItem("users", JSON.stringify(users));
+      
+      localStorage.setItem("activeChatUser", JSON.stringify(user));
+      window.location.href = "chatPage.html";
+    };
+
+    // Profile Display
+    const savedImg = localStorage.getItem("profileImg");
+    if (savedImg) $('headerProfile').style.backgroundImage = `url(${savedImg})`;
+
+    // Navigation
+    $('home').onclick = () => location.href = "dashboard.html";
+    $('chats').onclick = () => location.href = "chat.html";
+    $('add').onclick = () => location.href = "add.html";
+    $('group').onclick = () => location.href = "group.html";
+    $('footerProfile').onclick = () => location.href = "profile.html";
+    $('headerProfile').onclick = () => location.href = "profile.html";
+
+    // Initial Render
+    renderUsers();
+  </script>
+</body>
+</html>

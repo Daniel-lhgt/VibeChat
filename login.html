@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VibeChat | Login</title>
+
+<script src="https://cdn.jsdelivr.net/npm/feather-icons"></script>
+
+<script src="assets/app.js"></script>
+
+<style>
+/* ===== GLOBAL THEME (same as dashboard) ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root{
+  --main: #0d6efd;
+  --bg: #ffffff;
+  --text: #111827;
+  --texts: #0d6efd;
+}
+
+.dark{
+  --main: #60a5fa;
+  --bg: #0b1220;
+  --text: #e6eef8;
+  --texts: #cbd5e1;
+}
+
+body{
+  height: 100vh;
+  background: linear-gradient(135deg, var(--main), #6a5cff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: sans-serif;
+  overflow: hidden;
+}
+
+/* ===== LOGIN CARD ===== */
+.login-wrapper{
+  background: var(--bg);
+  width: min(90%, 380px);
+  padding: 35px 30px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  animation: slideUp 0.8s ease;
+}
+
+@keyframes slideUp{
+  from{ transform: translateY(40px); opacity: 0; }
+  to{ transform: translateY(0); opacity: 1; }
+}
+
+.login-title{
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.login-title h2{
+  color: var(--texts);
+  font-size: 1.8em;
+  font-weight: 900;
+}
+
+.login-title p{
+  color: gray;
+  font-size: 0.95em;
+}
+
+/* ===== INPUTS ===== */
+.input-group{
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.input-group input{
+  width: 100%;
+  padding: 14px 45px;
+  border-radius: 12px;
+  border: 2px solid var(--main);
+  background: transparent;
+  color: var(--text);
+  outline: none;
+  font-size: 1em;
+}
+
+.input-group label{
+  position: absolute;
+  top: 50%;
+  left: 45px;
+  transform: translateY(-50%);
+  color: gray;
+  pointer-events: none;
+  transition: 0.3s ease;
+  background: var(--bg);
+  padding: 0 6px;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label{
+  top: -8px;
+  font-size: 0.75em;
+  color: var(--main);
+}
+
+.input-icon{
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: var(--main);
+}
+
+/* ===== BUTTON ===== */
+.login-btn{
+  width: 100%;
+  margin-top: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  background: var(--main);
+  color: var(--text);
+  font-size: 1.1em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-btn:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.login-btn:active{
+  transform: scale(0.96);
+}
+
+/* ===== FOOTER ===== */
+.login-footer{
+  text-align: center;
+  margin-top: 18px;
+  font-size: 0.9em;
+}
+
+.login-footer a{
+  color: var(--main);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+  .login-footer p{
+    color: grey;
+  }
+/* ===== DARK MODE SMOOTHNESS ===== */
+body, .login-wrapper, input{
+  transition: background 0.3s ease, color 0.3s ease;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-wrapper">
+  <div class="login-title">
+    <h2>VibeChat</h2>
+    <p>Welcome back, let’s vibe ✨</p>
+  </div>
+
+  <form id="loginForm">
+    <div class="input-group">
+      <i data-feather="mail" class="input-icon"></i>
+      <input type="email" required placeholder=" ">
+      <label>Email</label>
+    </div>
+
+    <div class="input-group">
+      <i data-feather="lock" class="input-icon"></i>
+      <input type="password" required placeholder=" ">
+      <label>Password</label>
+    </div>
+
+      <p><a href="reset.html">Forgot password</a></p>
+    
+    <button class="login-btn">Login</button>
+  </form>
+
+  <div class="login-footer">
+    <p>New here? <a href="signup.html">Create account</a></p>
+  </div>
+</div>
+
+<script>
+feather.replace();
+
+/* Auto-sync theme with dashboard */
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark");
+}
+
+// Ensure app initialized
+document.addEventListener('DOMContentLoaded', ()=>{
+  if(window.VC){ window.VC.updateNotifBadge(); window.VC.navHighlight(); }
+});
+/* Fake login animation → dashboard */
+document.getElementById("loginForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const email = document.querySelector('#loginForm input[type=email]').value.trim();
+  const password = document.querySelector('#loginForm input[type=password]').value;
+  try{
+    window.VC.login({email,password});
+    document.querySelector('.login-btn').innerText = 'Logging in...';
+    setTimeout(()=> location.href='dashboard.html', 500);
+  }catch(err){ alert('Invalid credentials'); }
+});
+</script>
+
+</body>
+</html>
