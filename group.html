@@ -187,6 +187,10 @@
       return Math.floor(hours / 24) + 'd ago';
     }
 
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&"'<>]/g, c => ({'&':'&amp;','"':'&quot;',"'":'&#39;','<':'&lt;','>':'&gt;'})[c]);
+    }
+
     function renderGroups(filter = '') {
       const container = $('groupStats');
       const groups = JSON.parse(localStorage.getItem('groups')) || [];
@@ -221,7 +225,7 @@
             ${group.image ? '' : initials}
           </div>
           <div class="group-info">
-            <div class="group-name">${group.name}</div>
+            <div class="group-name">${escapeHtml(group.name)}</div>
             <div class="group-meta">
               <span><i data-feather="user"></i> ${memberCount} members</span>
               <span><i data-feather="clock"></i> ${timeAgo(group.createdAt || group.time)}</span>

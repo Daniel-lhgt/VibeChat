@@ -7,8 +7,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/feather-icons"></script>
 
-<script src="assets/app.js"></script>
-
 <style>
 /* ===== GLOBAL THEME (same as dashboard) ===== */
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -136,7 +134,7 @@ body{
   transform: scale(0.96);
 }
 
-/* ===== FOOTER ===== */
+/* ===== FORGOT PASSWORD ===== */
 .login-footer{
   text-align: center;
   margin-top: 18px;
@@ -149,9 +147,22 @@ body{
   font-weight: 600;
 }
 
-  .login-footer p{
-    color: grey;
-  }
+.login-footer p{
+  color: gray;
+}
+
+.forgot{
+  display: block;
+  text-align: right;
+  margin: -8px 0 14px;
+  font-size: 0.85em;
+}
+
+.forgot a{
+  color: var(--main);
+  text-decoration: none;
+  font-weight: 600;
+}
 /* ===== DARK MODE SMOOTHNESS ===== */
 body, .login-wrapper, input{
   transition: background 0.3s ease, color 0.3s ease;
@@ -180,9 +191,9 @@ body, .login-wrapper, input{
       <label>Password</label>
     </div>
 
-      <p><a href="reset.html">Forgot password</a></p>
+      <p class="forgot"><a href="reset.html">Forgot password?</a></p>
     
-    <button class="login-btn">Login</button>
+    <button class="login-btn" type="submit">Login</button>
   </form>
 
   <div class="login-footer">
@@ -198,20 +209,30 @@ if (localStorage.getItem("theme") === "dark") {
   document.body.classList.add("dark");
 }
 
-// Ensure app initialized
-document.addEventListener('DOMContentLoaded', ()=>{
-  if(window.VC){ window.VC.updateNotifBadge(); window.VC.navHighlight(); }
-});
-/* Fake login animation → dashboard */
+/* Mock login: accept the credentials and carry the user into the app */
 document.getElementById("loginForm").addEventListener("submit", e => {
   e.preventDefault();
   const email = document.querySelector('#loginForm input[type=email]').value.trim();
   const password = document.querySelector('#loginForm input[type=password]').value;
-  try{
-    window.VC.login({email,password});
-    document.querySelector('.login-btn').innerText = 'Logging in...';
-    setTimeout(()=> location.href='dashboard.html', 500);
-  }catch(err){ alert('Invalid credentials'); }
+
+  if (!email || !password) return;
+
+  const savedName = localStorage.getItem("username");
+  const savedEmail = localStorage.getItem("email");
+  const savedPassword = localStorage.getItem("password");
+
+  if (savedPassword && (savedEmail || savedName) && (email !== savedEmail || password !== savedPassword)) {
+    alert('Invalid credentials');
+    return;
+  }
+
+  localStorage.setItem("email", email);
+  if (!savedName) localStorage.setItem("username", email.split("@")[0]);
+
+  const btn = document.querySelector('.login-btn');
+  btn.innerText = 'Logging in...';
+  btn.disabled = true;
+  setTimeout(() => location.href = 'dashboard.html', 500);
 });
 </script>
 

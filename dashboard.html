@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -64,7 +64,7 @@
         .react.active { background: rgba(255, 0, 0, 0.4); }
         .react.active svg { fill: #ff4757; stroke: #ff4757; }
         
-        .post-caption { position: absolute; bottom: 80px; left: 20px; right: 20px; color: white; z-index: 4; text-shadow: 0 2px 4px rgba(0,0,0,0.5); font-size: 0.95em; white-space: normal; word-wrap: break-word; line-height: 1.4; height: 20px; width: 50%;}
+        .post-caption { position: absolute; bottom: 80px; left: 20px; right: 20px; color: white; z-index: 4; text-shadow: 0 2px 4px rgba(0,0,0,0.5); font-size: 0.95em; white-space: normal; word-wrap: break-word; line-height: 1.4; max-height: 30%; overflow-y: auto; }
 
         footer { position: fixed; bottom: 0; width: 100%; z-index: 1000; }
         nav { background: var(--bg); width: 100%; height: 70px; display: flex; border-top: 1px solid rgba(0,0,0,0.05); }
@@ -75,7 +75,10 @@
 
         /* Modal */
         #commentModal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:3000; padding: 20px; align-items: center; justify-content: center; }
-        .modal-content { background:var(--bg); padding:20px; width:100%; max-width:400px; border-radius:20px; position: relative; }
+        .modal-content { background:var(--bg); padding:20px; width:100%; max-width:400px; border-radius:20px; position: relative; color: var(--text); }
+        .modal-content h4 { color: var(--text); }
+        .comment-item { padding:8px 0; border-bottom:1px solid var(--card-bg); font-size:0.85em; }
+        .comment-input { flex:1; padding:10px; border-radius:10px; border:1px solid var(--card-bg); background: var(--card-bg); color: var(--text); outline: none; }
     </style>
 </head>
 <body>
@@ -85,7 +88,7 @@
             <div class="menuCnt" id="menuCnt">
                 <a href="pages/about.html">About</a>
                 <a href="pages/contact.html">Contact</a>
-                <a href="pages/priavcy.html">Privacy Policy</a>
+                <a href="pages/privacy.html">Privacy Policy</a>
                 <a href="pages/terms.html">Terms</a>
                 <a href="pages/FAQ.html">FAQ</a>
             </div>
@@ -152,10 +155,10 @@
     <div id="commentModal">
         <div class="modal-content">
             <h4>Comments</h4>
-            <div id="commentList" style="max-height:200px; overflow:auto; margin:15px 0; border-top: 1px solid #eee;"></div>
+            <div id="commentList" style="max-height:200px; overflow:auto; margin:15px 0; border-top: 1px solid var(--card-bg);"></div>
             <div style="display:flex; gap: 8px;">
-                <input id="commentInput" placeholder="Write a comment..." style="flex:1; padding:10px; border-radius:10px; border:1px solid #ddd;">
-                <button id="postComment" style="background:var(--main); color:white; border:none; padding:0 15px; border-radius:10px;">Send</button>
+                <input id="commentInput" class="comment-input" placeholder="Write a comment...">
+                <button id="postComment" style="background:var(--main); color:white; border:none; padding:0 15px; border-radius:10px; cursor:pointer;">Send</button>
             </div>
             <button onclick="closeComments()" style="width:100%; margin-top:10px; border:none; background:none; color:var(--main); cursor:pointer;">Close</button>
         </div>
@@ -213,10 +216,11 @@
         $('headerProfile').style.backgroundImage = `url(${myProfileImg})`;
 
         // --- Post Logic ---
-        let posts = storage.get("posts");
-        
+        let allPosts = storage.get("posts");
+        let visiblePosts = allPosts;
+
         // Normalize posts to ensure structure exists
-        posts = posts.map(p => ({
+        allPosts = allPosts.map(p => ({
             id: p.id || Date.now() + Math.random(),
             author: p.author || "User",
             profileImg: p.profileImg || `https://i.pravatar.cc/150?u=${p.author}`,
@@ -227,6 +231,7 @@
             comments: p.comments || [],
             time: p.time || Date.now()
         }));
+        visiblePosts = allPosts;
 
         function timeAgo(time) {
             const diff = Math.floor((Date.now() - time) / 1000);
@@ -242,6 +247,7 @@
 
         function renderFeed() {
             const feed = $('feed');
+            const posts = visiblePosts;
             if (posts.length === 0) {
                 feed.innerHTML = '<p style="text-align:center; padding:20px;">No posts yet. Be the first to post!</p>';
                 return;
@@ -289,14 +295,13 @@
             if (!btn) return;
 
             const id = btn.closest('.reactions').dataset.id;
-            const postIndex = posts.findIndex(p => p.id == id);
-            if (postIndex === -1) return;
+            const post = allPosts.find(p => p.id == id);
+            if (!post) return;
 
             if (btn.classList.contains('like-btn')) {
-                const post = posts[postIndex];
                 post.liked = !post.liked;
                 post.likes += post.liked ? 1 : -1;
-                storage.set("posts", posts);
+                storage.set("posts", allPosts);
                 renderFeed();
             } else if (btn.classList.contains('comment-btn')) {
                 openComments(id);
@@ -309,9 +314,9 @@
         let activePostId = null;
         function openComments(id) {
             activePostId = id;
-            const post = posts.find(p => p.id == id);
+            const post = allPosts.find(p => p.id == id);
             $('commentList').innerHTML = post.comments.map(c => `
-                <div style="padding:8px 0; border-bottom:1px solid #eee; font-size:0.85em;">
+                <div class="comment-item">
                     <strong>User:</strong> ${escapeHtml(c)}
                 </div>
             `).join('') || '<p style="font-size:0.8em; color:#999; padding:10px 0;">No comments yet.</p>';
@@ -321,9 +326,9 @@
         $('postComment').onclick = () => {
             const val = $('commentInput').value.trim();
             if (!val || !activePostId) return;
-            const post = posts.find(p => p.id == activePostId);
+            const post = allPosts.find(p => p.id == activePostId);
             post.comments.push(val);
-            storage.set("posts", posts);
+            storage.set("posts", allPosts);
             $('commentInput').value = '';
             openComments(activePostId);
             renderFeed();
@@ -345,8 +350,9 @@
         // Search
         $('searchInput').oninput = (e) => {
             const q = e.target.value.toLowerCase();
-            const originalPosts = storage.get("posts");
-            posts = originalPosts.filter(p => p.text.toLowerCase().includes(q) || p.author.toLowerCase().includes(q));
+            visiblePosts = allPosts.filter(p =>
+                p.text.toLowerCase().includes(q) || p.author.toLowerCase().includes(q)
+            );
             renderFeed();
         };
 

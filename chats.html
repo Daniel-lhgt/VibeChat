@@ -66,7 +66,7 @@
       <div class="menuCnt" id="menuCnt">
         <a href="profile.html">Settings</a>
         <a href="#">Archived</a>
-        <a href="pages/priavcy.html">Privacy</a>
+        <a href="pages/privacy.html">Privacy</a>
         <a href="#">Help</a>
       </div>
     </div>
@@ -157,6 +157,10 @@
       return Math.floor(diff/86400) + "d";
     }
 
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&"'<>]/g, c => ({'&':'&amp;','"':'&quot;',"'":'&#39;','<':'&lt;','>':'&gt;'})[c]);
+    }
+
     function renderUsers(filter = "") {
       const users = JSON.parse(localStorage.getItem("users")) || [];
       const container = $("userList");
@@ -172,8 +176,8 @@
         <div class="userCnt" onclick="openChat('${u.id}')">
           <div class="userProfile" style="background-image:url('${u.image || ''}')"></div>
           <div class="statsChat">
-            <p class="userName">${u.name}</p>
-            <p class="userChat">${u.lastMessage || "Start a conversation..."}</p>
+            <p class="userName">${escapeHtml(u.name)}</p>
+            <p class="userChat">${escapeHtml(u.lastMessage || "Start a conversation...")}</p>
           </div>
           <div class="statsChat2">
             <p class="timeStamp">${timeAgo(u.time)}</p>
@@ -215,7 +219,7 @@
 
     // Navigation
     $('home').onclick = () => location.href = "dashboard.html";
-    $('chats').onclick = () => location.href = "chat.html";
+    $('chats').onclick = () => location.href = "chats.html";
     $('add').onclick = () => location.href = "add.html";
     $('group').onclick = () => location.href = "group.html";
     $('footerProfile').onclick = () => location.href = "profile.html";
