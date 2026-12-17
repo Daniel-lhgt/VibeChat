@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="VibeChat — share posts, chat, and build communities.">
+<title>VibeChat</title>
+<script>
+/* Theme boot: apply saved theme before first paint to avoid a flash */
+(function () {
+  try {
+    var s = JSON.parse(localStorage.getItem('vc_settings') || '{}');
+    var dark = s.theme === 'dark' || ((!s.theme || s.theme === 'auto') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (dark) document.documentElement.classList.add('dark');
+    var accents = {
+      indigo: ['#818cf8', '#6366f1', '#4f46e5', '#e0e7ff', '#4338ca'],
+      violet: ['#a78bfa', '#8b5cf6', '#7c3aed', '#ede9fe', '#6d28d9'],
+      blue: ['#60a5fa', '#3b82f6', '#2563eb', '#dbeafe', '#1d4ed8'],
+      emerald: ['#34d399', '#10b981', '#059669', '#d1fae5', '#047857'],
+      rose: ['#fb7185', '#f43f5e', '#e11d48', '#ffe4e6', '#be123c'],
+      amber: ['#fbbf24', '#f59e0b', '#d97706', '#fef3c7', '#b45309']
+    };
+    var a = accents[s.accent || 'indigo'];
+    if (a) {
+      var st = document.documentElement.style;
+      st.setProperty('--brand-400', a[0]);
+      st.setProperty('--brand-500', a[1]);
+      st.setProperty('--brand-600', a[2]);
+      st.setProperty('--brand-100', a[3]);
+      st.setProperty('--brand-700', a[4]);
+    }
+  } catch (e) { /* defaults apply */ }
+})();
+</script>
+<link rel="stylesheet" href="assets/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/feather-icons"></script>
+</head>
+
+<body>
+<div id="app" class="app-shell">
+  <div id="sidebarRoot"></div>
+  <div style="grid-column:1/-1;">
+    <div id="headerRoot"></div>
+    <main id="view" class="app-main" aria-live="polite"></main>
+    <div id="navRoot"></div>
+  </div>
+</div>
+
+<!-- Core runtime (order matters) -->
+<script src="assets/js/util.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/shell.js"></script>
+<script src="assets/js/router.js"></script>
+
+<!-- Views -->
+<script src="assets/js/views/auth.js"></script>
+<script src="assets/js/views/feed.js"></script>
+<script src="assets/js/views/messages.js"></script>
+<script src="assets/js/views/social.js"></script>
+<script src="assets/js/views/user.js"></script>
+
+<!-- Bootstrap -->
+<script src="assets/js/main.js"></script>
+</body>
+</html>

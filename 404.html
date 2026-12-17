@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VibeChat | Page not found</title>
-<script>document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark');</script>
+<script>(function(){try{var s={};try{s=JSON.parse(localStorage.getItem('vc_settings')||'{}');}catch(e){}var t=s.theme||localStorage.getItem('theme');if(t==='dark'||(t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
 <link rel="stylesheet" href="assets/styles.css">
 <script src="https://cdn.jsdelivr.net/npm/feather-icons"></script>
 <script src="assets/app.js"></script>
@@ -16,7 +16,7 @@
     <p class="error-code">404</p>
     <h1>This vibe doesn't exist</h1>
     <p>The page you're looking for was moved or never existed.</p>
-    <a class="btn btn-primary" href="dashboard.html"><i data-feather="home"></i>Back to your feed</a>
+    <a class="btn btn-primary" href="index.html"><i data-feather="home"></i>Back to your feed</a>
   </div>
 </main>
 <script>
