@@ -3,106 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VibeChat | Chats</title>
-<script>document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark');</script>
-<link rel="stylesheet" href="assets/styles.css">
-<script src="https://cdn.jsdelivr.net/npm/feather-icons"></script>
-<script src="assets/app.js"></script>
+<title>VibeChat</title>
+<script>location.replace('index.html#/chats');</script>
+<meta http-equiv="refresh" content="0;url=index.html#/chats">
 </head>
-
 <body>
-<div id="headerRoot"></div>
-
-<main class="container">
-  <div id="userList" aria-live="polite"></div>
-</main>
-
-<div id="navRoot"></div>
-
-<script>
-feather.replace();
-
-const $ = (id) => document.getElementById(id);
-
-VC.mountShell({
-  title: 'Chats',
-  active: 'chats',
-  search: true,
-  searchPlaceholder: 'Search chats…',
-  notifications: 'No new messages'
-});
-
-VC.ensureSeedUsers();
-
-function renderUsers(filter) {
-  const query = (filter || '').toLowerCase().trim();
-  const users = VC.store.get('users', []);
-  const filtered = users.filter((u) => (u.name || '').toLowerCase().includes(query));
-  const container = $('userList');
-
-  if (!filtered.length) {
-    container.innerHTML =
-      '<div class="card empty-state">' +
-        '<div class="empty-icon"><i data-feather="' + (query ? 'search' : 'message-circle') + '"></i></div>' +
-        '<h4>' + (query ? 'No chats found' : 'No chats yet') + '</h4>' +
-        '<p>' + (query ? 'Try a different name.' : 'Start a conversation with your friends.') + '</p>' +
-      '</div>';
-    feather.replace();
-    return;
-  }
-
-  container.innerHTML = filtered.map((u) => {
-    const preview = u.lastMessage || 'Start a conversation…';
-    const avatar = u.image
-      ? '<div class="avatar" style="background-image:url(\'' + u.image.replace(/'/g, '%27') + '\')"></div>'
-      : '<div class="avatar">' + VC.esc(VC.initials(u.name)) + '</div>';
-    const badge = u.unread > 0 ? '<span class="badge">' + u.unread + '</span>' : '';
-    return '<div class="chat-row" data-id="' + VC.esc(u.id) + '" role="button" tabindex="0">' +
-        avatar +
-        '<div class="chat-main">' +
-          '<p class="chat-name">' + VC.esc(u.name) + '</p>' +
-          '<p class="chat-preview">' + VC.esc(preview) + '</p>' +
-        '</div>' +
-        '<div class="chat-side">' +
-          '<span class="chat-time">' + VC.timeAgo(u.time) + '</span>' +
-          badge +
-        '</div>' +
-      '</div>';
-  }).join('');
-  feather.replace();
-}
-
-function openChat(userId) {
-  const users = VC.store.get('users', []);
-  const user = users.find((u) => String(u.id) === String(userId));
-  if (!user) return;
-  user.unread = 0;
-  VC.store.set('users', users);
-  VC.store.set('activeChatUser', user);
-  localStorage.removeItem('activeGroupId');
-  location.href = 'chatPage.html';
-}
-
-$('userList').addEventListener('click', (e) => {
-  const row = e.target.closest('.chat-row');
-  if (row) openChat(row.dataset.id);
-});
-
-$('userList').addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') {
-    const row = e.target.closest('.chat-row');
-    if (row) openChat(row.dataset.id);
-  }
-});
-
-$('globalSearch').addEventListener('input', (e) => renderUsers(e.target.value));
-
-window.addEventListener('storage', (e) => {
-  if (e.key === 'users') renderUsers($('globalSearch').value);
-});
-
-renderUsers();
-</script>
-
+<p style="font-family:sans-serif;padding:24px;">Opening VibeChat… <a href="index.html#/chats">Continue</a></p>
 </body>
 </html>

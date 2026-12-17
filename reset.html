@@ -3,63 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VibeChat | Reset password</title>
-<script>document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark');</script>
-<link rel="stylesheet" href="assets/styles.css">
-<script src="https://cdn.jsdelivr.net/npm/feather-icons"></script>
-<script src="assets/app.js"></script>
+<title>VibeChat</title>
+<script>location.replace('index.html#/reset');</script>
+<meta http-equiv="refresh" content="0;url=index.html#/reset">
 </head>
-
-<body class="auth-body">
-
-<main class="auth-card" aria-labelledby="authTitle">
-  <div class="auth-brand">
-    <span class="brand-mark"><i data-feather="message-circle"></i></span>
-    <h1 id="authTitle">Reset password</h1>
-  </div>
-  <p class="auth-sub">Enter the email on your account and we'll send a reset link.</p>
-
-  <form id="resetForm" autocomplete="off" novalidate>
-    <div class="field">
-      <i data-feather="mail" class="field-icon"></i>
-      <input id="email" type="email" placeholder=" " required autocomplete="email">
-      <label for="email">Email</label>
-    </div>
-
-    <button type="submit" class="btn btn-primary btn-block" id="resetBtn">Send reset link</button>
-  </form>
-
-  <div id="successBox" class="form-success" role="status" aria-live="polite" style="display:none;">
-    <i data-feather="check-circle"></i><span></span>
-  </div>
-
-  <p class="auth-switch">Remembered it? <a href="login.html">Back to login</a></p>
-</main>
-
-<script>
-feather.replace();
-
-const form = document.getElementById('resetForm');
-const successBox = document.getElementById('successBox');
-const successText = successBox.querySelector('span');
-const resetBtn = document.getElementById('resetBtn');
-
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const email = document.getElementById('email').value.trim();
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    VC.toast('Enter a valid email address', 'error');
-    return;
-  }
-
-  resetBtn.disabled = true;
-  resetBtn.textContent = 'Sending…';
-  successText.textContent = 'If an account exists for ' + email + ', a reset link is on its way.';
-  successBox.style.display = 'flex';
-  feather.replace();
-});
-</script>
-
+<body>
+<p style="font-family:sans-serif;padding:24px;">Opening VibeChat… <a href="index.html#/reset">Continue</a></p>
 </body>
 </html>

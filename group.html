@@ -3,111 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VibeChat | Groups</title>
-<script>document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark');</script>
-<link rel="stylesheet" href="assets/styles.css">
-<script src="https://cdn.jsdelivr.net/npm/feather-icons"></script>
-<script src="assets/app.js"></script>
+<title>VibeChat</title>
+<script>location.replace('index.html#/groups');</script>
+<meta http-equiv="refresh" content="0;url=index.html#/groups">
 </head>
-
 <body>
-<div id="headerRoot"></div>
-
-<main class="container">
-  <button class="group-banner" id="groupCreate">
-    <div>
-      <h3>Create a community</h3>
-      <p>A place where people belong</p>
-    </div>
-    <i data-feather="plus-circle"></i>
-  </button>
-
-  <div id="groupList" aria-live="polite"></div>
-</main>
-
-<div id="navRoot"></div>
-
-<script>
-feather.replace();
-
-const $ = (id) => document.getElementById(id);
-
-VC.mountShell({
-  title: 'Groups',
-  active: 'groups',
-  search: true,
-  searchPlaceholder: 'Search groups…',
-  notifications: 'No new group invites'
-});
-
-function memberCount(group) {
-  return Array.isArray(group.members) ? group.members.length : 1;
-}
-
-function renderGroups(filter) {
-  const query = (filter || '').toLowerCase().trim();
-  const groups = VC.store.get('groups', []);
-  const visible = groups.filter((g) => (g.name || '').toLowerCase().includes(query));
-  const container = $('groupList');
-
-  if (!visible.length) {
-    container.innerHTML =
-      '<div class="card empty-state">' +
-        '<div class="empty-icon"><i data-feather="users"></i></div>' +
-        '<h4>' + (query ? 'No groups found' : 'No communities yet') + '</h4>' +
-        '<p>' + (query ? 'Try a different search.' : 'Be the first to start one!') + '</p>' +
-      '</div>';
-    feather.replace();
-    return;
-  }
-
-  container.innerHTML = visible.map((g) => {
-    const avatar = g.image
-      ? '<div class="group-avatar" style="background-image:url(\'' + g.image.replace(/'/g, '%27') + '\')"></div>'
-      : '<div class="group-avatar">' + VC.esc(VC.initials(g.name)) + '</div>';
-    return '<div class="group-row" data-id="' + VC.esc(g.id) + '" role="button" tabindex="0">' +
-        avatar +
-        '<div class="group-info">' +
-          '<p class="group-name">' + VC.esc(g.name) + '</p>' +
-          '<div class="group-meta">' +
-            '<span><i data-feather="user"></i>' + memberCount(g) + (memberCount(g) === 1 ? ' member' : ' members') + '</span>' +
-            '<span><i data-feather="clock"></i>' + VC.timeAgo(g.createdAt || g.time) + '</span>' +
-          '</div>' +
-        '</div>' +
-        '<i data-feather="chevron-right" style="width:18px;height:18px;color:var(--text-faint);"></i>' +
-      '</div>';
-  }).join('');
-  feather.replace();
-}
-
-function openGroup(id) {
-  localStorage.setItem('activeGroupId', id);
-  localStorage.removeItem('activeChatUser');
-  location.href = 'chatPage.html';
-}
-
-$('groupList').addEventListener('click', (e) => {
-  const row = e.target.closest('.group-row');
-  if (row) openGroup(row.dataset.id);
-});
-
-$('groupList').addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') {
-    const row = e.target.closest('.group-row');
-    if (row) openGroup(row.dataset.id);
-  }
-});
-
-$('groupCreate').addEventListener('click', () => { location.href = 'add.html'; });
-
-$('globalSearch').addEventListener('input', (e) => renderGroups(e.target.value));
-
-window.addEventListener('storage', (e) => {
-  if (e.key === 'groups') renderGroups($('globalSearch').value);
-});
-
-renderGroups();
-</script>
-
+<p style="font-family:sans-serif;padding:24px;">Opening VibeChat… <a href="index.html#/groups">Continue</a></p>
 </body>
 </html>

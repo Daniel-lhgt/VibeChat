@@ -3,114 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VibeChat | Create account</title>
-<script>document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark');</script>
-<link rel="stylesheet" href="assets/styles.css">
-<script src="https://cdn.jsdelivr.net/npm/feather-icons"></script>
-<script src="assets/app.js"></script>
+<title>VibeChat</title>
+<script>location.replace('index.html#/signup');</script>
+<meta http-equiv="refresh" content="0;url=index.html#/signup">
 </head>
-
-<body class="auth-body">
-
-<main class="auth-card" aria-labelledby="authTitle">
-  <div class="auth-brand">
-    <span class="brand-mark"><i data-feather="message-circle"></i></span>
-    <h1 id="authTitle">Create account</h1>
-  </div>
-  <p class="auth-sub">Join VibeChat — share posts, vibe in chats, build groups.</p>
-
-  <div id="formError" class="form-error" role="alert">
-    <i data-feather="alert-circle"></i><span></span>
-  </div>
-
-  <form id="signupForm" novalidate>
-    <div class="auth-row">
-      <div class="field">
-        <i data-feather="user" class="field-icon"></i>
-        <input id="firstName" placeholder=" " required autocomplete="given-name">
-        <label for="firstName">First name</label>
-      </div>
-      <div class="field">
-        <i data-feather="user" class="field-icon"></i>
-        <input id="lastName" placeholder=" " required autocomplete="family-name">
-        <label for="lastName">Last name</label>
-      </div>
-    </div>
-
-    <div class="field">
-      <i data-feather="mail" class="field-icon"></i>
-      <input id="email" type="email" placeholder=" " required autocomplete="email">
-      <label for="email">Email</label>
-    </div>
-
-    <div class="field">
-      <i data-feather="lock" class="field-icon"></i>
-      <input id="password" type="password" placeholder=" " required minlength="6" autocomplete="new-password">
-      <label for="password">Password</label>
-    </div>
-    <p class="form-hint">At least 6 characters.</p>
-
-    <div class="field">
-      <i data-feather="shield" class="field-icon"></i>
-      <input id="confirmPassword" type="password" placeholder=" " required autocomplete="new-password">
-      <label for="confirmPassword">Confirm password</label>
-    </div>
-
-    <button type="submit" class="btn btn-primary btn-block" id="signupBtn">Create account</button>
-  </form>
-
-  <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
-</main>
-
-<script>
-feather.replace();
-
-const form = document.getElementById('signupForm');
-const errorBox = document.getElementById('formError');
-const errorText = errorBox.querySelector('span');
-
-function showError(msg) {
-  errorText.textContent = msg;
-  errorBox.classList.add('show');
-}
-
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
-  errorBox.classList.remove('show');
-
-  const firstName = document.getElementById('firstName').value.trim();
-  const lastName = document.getElementById('lastName').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const password = document.getElementById('password').value;
-  const confirmPassword = document.getElementById('confirmPassword').value;
-
-  if (!firstName || !lastName || !email || !password || !confirmPassword) {
-    showError('Please fill out every field.');
-    return;
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    showError('Enter a valid email address.');
-    return;
-  }
-  if (password.length < 6) {
-    showError('Password must be at least 6 characters.');
-    return;
-  }
-  if (password !== confirmPassword) {
-    showError('Passwords do not match.');
-    return;
-  }
-
-  localStorage.setItem('username', (firstName + ' ' + lastName).trim());
-  localStorage.setItem('email', email);
-  localStorage.setItem('password', password);
-
-  const btn = document.getElementById('signupBtn');
-  btn.disabled = true;
-  btn.textContent = 'Creating account…';
-  setTimeout(() => { location.href = 'dashboard.html'; }, 600);
-});
-</script>
-
+<body>
+<p style="font-family:sans-serif;padding:24px;">Opening VibeChat… <a href="index.html#/signup">Continue</a></p>
 </body>
 </html>
